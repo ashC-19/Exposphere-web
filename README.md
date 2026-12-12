@@ -51,8 +51,27 @@ API calls go through [`src/lib/api.ts`](src/lib/api.ts) (`apiGet`): it never thr
 | `npm run lint` | ESLint |
 | `npm test` | Unit tests once (Vitest + React Testing Library) |
 | `npm run test:watch` | Unit tests in watch mode |
+| `npm run test:e2e` | End-to-end tests (Playwright) against a production build on port 3000 |
 
-Tests sit next to the code they test, named `*.test.tsx`.
+Unit tests sit next to the code they test, named `*.test.tsx`. End-to-end tests are in `e2e/`.
+
+### End-to-end tests (Playwright)
+
+One-time setup after `npm ci`: download the test browser with `npx playwright install chromium`.
+
+`npm run test:e2e` builds the app, starts it on port 3000 (stop any dev server first) and runs `e2e/*.spec.ts` at
+desktop (1440), tablet (768) and mobile (375) widths. Accessibility is scanned with `@axe-core/playwright`
+(WCAG 2.2 AA tags). Reports and traces of failed tests go to `test-results/` (git-ignored).
+
+## Site content and navigation
+
+- `src/content/site.ts`: company name, tagline, contact details, social links.
+- `src/content/services.ts`: the service catalogue (names, slugs, order).
+- `src/content/navigation.ts`: `pageReady` flags. Header, footer and CTAs only link to pages whose flag is `true`;
+  flip the flag in the batch that ships the page. `HOME_HEADER_TRANSPARENT` turns on the transparent homepage
+  header once a dark-background logo exists.
+- The public shell (skip link, header, footer) is `src/app/(site)/layout.tsx`; the dev-only `/design-system` page
+  sits outside it.
 
 ## Styling and design tokens
 

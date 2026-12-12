@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BackendStatus } from "@/components/BackendStatus";
 import { Mail } from "lucide-react";
 import { Button, Container, Heading, Icon, Section, Spinner, Text, TextArea, TextField } from "@/components/ui";
 import { bodyScale, colours, radii, shadows, typeScale } from "./preview-data";
@@ -27,6 +28,9 @@ export default function DesignSystemPage() {
             Brand tokens from <code>src/styles/tokens.css</code>. Use Tab to check focus rings on light and dark
             surfaces.
           </p>
+          <div className="mt-4">
+            <BackendStatus />
+          </div>
         </div>
       </section>
 

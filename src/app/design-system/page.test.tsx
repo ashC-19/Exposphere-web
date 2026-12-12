@@ -9,6 +9,8 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 
+vi.mock("@/lib/api", () => ({ apiGet: vi.fn(() => new Promise(() => {})) }));
+
 import DesignSystemPage from "./page";
 import { colours } from "./preview-data";
 
@@ -22,6 +24,12 @@ describe("design system preview page", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Design system" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Colours" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Typography" })).toBeTruthy();
+  });
+
+  it("shows the backend status check (moved from the old foundation page in 2.1)", () => {
+    vi.stubEnv("NODE_ENV", "development");
+    render(<DesignSystemPage />);
+    expect(screen.getByText("Checking backend…")).toBeTruthy();
   });
 
   it("is not available in production", () => {
