@@ -8,7 +8,7 @@ export type Readiness = Record<PageKey, boolean>;
 
 export const pageReady: Readiness = {
   about: false,
-  services: false,
+  services: true, // Batch 10 (2.5)
   serviceDetails: false,
   ourWork: false,
   gallery: false,
