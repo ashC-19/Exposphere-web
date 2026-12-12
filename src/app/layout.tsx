@@ -16,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "ExpoSphere",
+  title: { template: "%s · ExpoSphere", default: "ExpoSphere" },
   description: "ExpoSphere public website.",
 };
 

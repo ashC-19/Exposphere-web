@@ -7,3 +7,6 @@ export { Spinner } from "./Spinner";
 export { Text } from "./Text";
 export { TextArea } from "./TextArea";
 export { TextField } from "./TextField";
+export { ErrorSummary } from "./ErrorSummary";
+export { RadioGroup } from "./RadioGroup";
+export { Select } from "./Select";

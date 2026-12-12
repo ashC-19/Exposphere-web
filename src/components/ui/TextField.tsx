@@ -4,7 +4,7 @@ import { cx } from "./cx";
 
 type TextFieldProps = FieldProps &
   Omit<InputHTMLAttributes<HTMLInputElement>, "id"> & {
-    type?: "text" | "email" | "tel" | "url" | "search" | "password";
+    type?: "text" | "email" | "tel" | "url" | "search" | "password" | "date";
   };
 
 export function TextField({ label, hint, error, id, required, type = "text", className, ...inputProps }: TextFieldProps) {

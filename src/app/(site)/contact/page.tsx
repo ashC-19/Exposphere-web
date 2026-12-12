@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { ContactClosing } from "@/components/contact/ContactClosing";
+import { ContactDetails } from "@/components/contact/ContactDetails";
+import { ContactEnquiry, ContactEnquiryFallback } from "@/components/enquiry/ContactEnquiry";
+import { Container, Heading, Section, Text } from "@/components/ui";
+
+export const metadata: Metadata = {
+  title: "Discuss Your Event",
+  description:
+    "Contact ExpoSphere Events Private Limited in Mumbai to discuss an event, request a proposal or enquire about a partnership.",
+};
+
+// Hero and intro: draft copy (content register, 2.7 results).
+export default function ContactPage() {
+  return (
+    <>
+      <Section tone="ivory" className="py-14 lg:py-20">
+        <Container>
+          <Heading level={1}>Discuss Your Event</Heading>
+          <Text size="lg" tone="muted" measure className="mt-4">
+            Tell us about your event, brief or idea. Use the form below or contact us directly.
+          </Text>
+        </Container>
+      </Section>
+      <Container className="py-section">
+        {/* Form first in the source (mobile order and focus order); details move left on desktop (Q-2.7-6). */}
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+          <div className="lg:order-2">
+            <Suspense fallback={<ContactEnquiryFallback />}>
+              <ContactEnquiry />
+            </Suspense>
+          </div>
+          <div className="lg:order-1">
+            <ContactDetails />
+          </div>
+        </div>
+      </Container>
+      <ContactClosing />
+    </>
+  );
+}

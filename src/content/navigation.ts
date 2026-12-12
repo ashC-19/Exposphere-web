@@ -12,7 +12,7 @@ export const pageReady: Readiness = {
   serviceDetails: false,
   ourWork: false,
   gallery: false,
-  contact: false,
+  contact: true, // Batch 9 (2.7)
 };
 
 export const allReady: Readiness = {
