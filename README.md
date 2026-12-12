@@ -52,3 +52,21 @@ Tests sit next to the code they test, named `*.test.tsx`.
 - Fonts: Manrope (headings) and Inter (body) via `next/font/google`, self-hosted at build time (the first build needs internet).
 - No dark mode. Animations and transitions are switched off for users who prefer reduced motion.
 - **Preview:** run `npm run dev` and open http://localhost:3000/design-system (development only; 404 in production builds).
+
+## UI components
+
+Reusable building blocks in [`src/components/ui`](src/components/ui), imported from `@/components/ui`. Each has a test
+file next to it, and all are shown on the `/design-system` preview page.
+
+| Component | Use |
+|---|---|
+| `Button` | `variant`: `primary` (gold, default) · `secondary` (navy outline) · `dark` (navy filled, light surfaces only) · `text`. Pass `href` to render a link. `tone="dark"` on navy. Optional decorative `arrow`. 48px tall. |
+| `Container` | Centres content at 1280px with site padding. `as="main"` etc. |
+| `Section` | `tone`: `white` · `ivory` · `midnight` · `deep-navy`. Dark tones set `data-surface="dark"` (light text, gold focus ring). |
+| `Heading` | `level` 1–4 (the HTML tag) and optional `size` (`hero`, `page`, `section`, `h3`, `h4`) kept separate. |
+| `Text` | `size`: `lg` · `base` · `sm` · `label`; `tone="muted"` picks the accessible slate shade for the surface; `measure` limits line length. |
+| `TextField`, `TextArea` | Visible `label`, `required` marker, `hint`, `error` (text + icon, `aria-invalid`, `aria-describedby`). |
+| `Spinner` | Loading indicator announced as "Loading" (custom `label`). |
+| `Icon` | Lucide icon at `sm` 16 · `md` 20 · `lg` 24px; decorative unless given a `label`. |
+
+Rules: no hover-only behaviour; keyboard focus always visible; errors never shown by colour alone.

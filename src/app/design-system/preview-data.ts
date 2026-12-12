@@ -10,6 +10,8 @@ export const colours = [
   { token: "slate", name: "Slate Grey", hex: "#697386", use: "Borders, icons, secondary text on white" },
   { token: "slate-on-light", name: "Slate text on ivory", hex: "#636C7E", use: "Secondary text on ivory (4.7:1)" },
   { token: "slate-on-dark", name: "Slate text on navy", hex: "#AEB5C2", use: "Secondary text on navy (6.1:1+)" },
+  { token: "error", name: "Error", hex: "#B42318", use: "Form errors on white / ivory, always with text and icon" },
+  { token: "error-on-dark", name: "Error on navy", hex: "#F4A49A", use: "Form errors on navy surfaces" },
 ] as const;
 
 export const typeScale = [

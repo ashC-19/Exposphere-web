@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Mail } from "lucide-react";
+import { Button, Container, Heading, Icon, Section, Spinner, Text, TextArea, TextField } from "@/components/ui";
 import { bodyScale, colours, radii, shadows, typeScale } from "./preview-data";
 
 // Development-only reference of the design tokens (sub-module 1.4). Never linked; 404 in production.
@@ -93,43 +95,79 @@ export default function DesignSystemPage() {
         </div>
       </section>
 
-      <section className="px-site py-section bg-midnight text-white" data-surface="dark" aria-labelledby="dark">
-        <div className="mx-auto max-w-content">
-          <h2 id="dark" className="text-section">On dark surfaces</h2>
-          <p className="text-body-lg text-slate-on-dark mt-2 max-w-[65ch]">
-            Secondary text uses slate-on-dark. Accents use Champagne Gold.
-          </p>
-          <p className="mt-6 flex flex-wrap gap-6">
-            <a href="#dark" className="text-gold underline underline-offset-4">Focus me (gold ring)</a>
-            <button type="button" className="rounded-control bg-gold text-midnight font-semibold px-6 h-12 transition-colors hover:bg-ivory">
-              Gold button sample
-            </button>
-          </p>
-        </div>
-      </section>
+      <Section aria-labelledby="buttons">
+        <Container>
+          <Heading level={2} id="buttons">Buttons</Heading>
+          <Text tone="muted" className="mt-2">Four approved variants. Primary is the main call to action.</Text>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Button href="#buttons" arrow>Discuss Your Event</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="dark">Dark</Button>
+            <Button variant="text" arrow>Text link</Button>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            <Button disabled>Disabled button</Button>
+            <Button href="#buttons" variant="secondary" disabled>Disabled link</Button>
+          </div>
+        </Container>
+      </Section>
 
-      <section className="px-site py-section bg-deep-navy text-ivory" data-surface="dark" aria-labelledby="deep">
-        <div className="mx-auto max-w-content">
-          <h2 id="deep" className="text-h3">Deep Navy surface</h2>
-          <p className="text-slate-on-dark mt-2">Footer and secondary dark sections.</p>
-          <a href="#deep" className="inline-block mt-4 text-gold underline underline-offset-4">Focus me (gold ring)</a>
-        </div>
-      </section>
+      <Section tone="midnight" aria-labelledby="dark">
+        <Container>
+          <Heading level={2} id="dark">On Midnight Navy</Heading>
+          <Text size="lg" tone="muted" measure className="mt-2">
+            Muted text switches to slate-on-dark; focus rings turn gold.
+          </Text>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Button href="#dark" arrow>Primary</Button>
+            <Button variant="secondary" tone="dark">Secondary</Button>
+            <Button variant="text" tone="dark">Text link</Button>
+            <Spinner />
+          </div>
+        </Container>
+      </Section>
 
-      <section className="px-site py-section" aria-labelledby="focus">
-        <div className="mx-auto max-w-content">
-          <h2 id="focus" className="text-h3">On light surfaces</h2>
-          <p className="mt-6 flex flex-wrap gap-6">
-            <a href="#focus" className="text-gold-dark underline underline-offset-4">Focus me (navy ring)</a>
-            <button type="button" className="rounded-control border-2 border-midnight text-midnight font-semibold px-6 h-12 transition-colors hover:bg-midnight hover:text-white">
-              Outline sample
-            </button>
-          </p>
-          <p className="text-small text-slate mt-6">
-            Components (buttons, fields, headings) are added in sub-module 1.5.
-          </p>
-        </div>
-      </section>
+      <Section tone="deep-navy" aria-labelledby="deep">
+        <Container>
+          <Heading level={3} id="deep">On Deep Navy</Heading>
+          <Text tone="muted" className="mt-2">Footer and secondary dark sections.</Text>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <Button variant="secondary" tone="dark">Secondary</Button>
+            <Button variant="text" tone="dark" arrow>Text link</Button>
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="ivory" aria-labelledby="fields">
+        <Container>
+          <Heading level={2} id="fields">Form fields</Heading>
+          <Text tone="muted" className="mt-2">Labels are always visible. Errors use text and an icon, never colour alone.</Text>
+          <div className="mt-8 grid max-w-2xl gap-6">
+            <TextField label="Full name" name="sampleName" required autoComplete="off" />
+            <TextField label="Email address" name="sampleEmail" type="email" required hint="Sample hint text" error="Enter a valid email address" defaultValue="name@" autoComplete="off" />
+            <TextArea label="Message" name="sampleMessage" hint="Sample hint text" />
+          </div>
+        </Container>
+      </Section>
+
+      <Section aria-labelledby="misc">
+        <Container>
+          <Heading level={2} id="misc">Headings, text, icons and loading</Heading>
+          <div className="mt-8 space-y-4">
+            <Heading level={3} size="h4">Level 3 heading shown at H4 size</Heading>
+            <Text size="lg">Body large text.</Text>
+            <Text>Body text.</Text>
+            <Text size="sm" tone="muted">Small muted text.</Text>
+            <Text size="label" className="text-gold-dark">Label text</Text>
+            <p className="flex items-center gap-4">
+              <Icon icon={Mail} size="sm" />
+              <Icon icon={Mail} size="md" />
+              <Icon icon={Mail} size="lg" label="Email" />
+              <Spinner label="Loading sample" />
+            </p>
+          </div>
+        </Container>
+      </Section>
     </main>
   );
 }
