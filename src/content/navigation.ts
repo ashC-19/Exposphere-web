@@ -1,4 +1,4 @@
-import { services } from "./services";
+import { detailServices } from "./services";
 
 // Which destinations exist. Header, footer and CTAs link only to ready pages (X-6, C-4).
 // Flip a flag in the batch that ships the page: contact → Batch 9, services → 10, serviceDetails → 11, about → 13.
@@ -9,7 +9,7 @@ export type Readiness = Record<PageKey, boolean>;
 export const pageReady: Readiness = {
   about: false,
   services: true, // Batch 10 (2.5)
-  serviceDetails: false,
+  serviceDetails: true, // Batch 11 (2.6)
   ourWork: false,
   gallery: false,
   contact: true, // Batch 9 (2.7)
@@ -48,7 +48,7 @@ export function buildNav(ready: Readiness): NavItem[] {
         ? {
             label,
             href,
-            children: [{ label: "All Services", href }, ...services.map((s) => ({ label: s.name, href: serviceHref(s.slug) }))],
+            children: [{ label: "All Services", href }, ...detailServices().map((s) => ({ label: s.name, href: serviceHref(s.slug) }))],
           }
         : { label, href },
     );

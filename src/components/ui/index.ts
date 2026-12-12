@@ -12,3 +12,4 @@ export { RadioGroup } from "./RadioGroup";
 export { Select } from "./Select";
 export { Card } from "./Card";
 export { PlaceholderBadge } from "./PlaceholderBadge";
+export { Breadcrumbs } from "./Breadcrumbs";

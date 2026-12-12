@@ -1,5 +1,5 @@
 import { pageReady, serviceHref, type Readiness } from "@/content/navigation";
-import { services } from "@/content/services";
+import { hasDetailPage, services } from "@/content/services";
 import { Card } from "@/components/ui";
 
 // Full catalogue from services.ts (no names in page code). Cards link once the detail pages exist (Q-2.5-3).
@@ -13,7 +13,7 @@ export function ServiceGrid({ ready = pageReady, headingLevel = 2 }: { ready?: R
             description={s.tagline}
             image={s.image}
             headingLevel={headingLevel}
-            href={ready.serviceDetails ? serviceHref(s.slug) : undefined}
+            href={ready.serviceDetails && hasDetailPage(s) ? serviceHref(s.slug) : undefined}
             linkLabel="Explore Service"
           />
         </li>

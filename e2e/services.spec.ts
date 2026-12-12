@@ -7,7 +7,13 @@ test.describe("Services overview (2.5)", () => {
     await expect(page.getByRole("banner")).toHaveAttribute("data-state", "solid");
     await expect(page).toHaveTitle("Services · ExpoSphere");
     const width = page.viewportSize()!.width;
-    if (width >= 1024) await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Services" })).toHaveAttribute("aria-current", "page");
+    if (width >= 1024) {
+      // From 2.6 Services is a dropdown: the trigger shows the active state, "All Services" carries aria-current.
+      const trigger = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Services" });
+      await expect(trigger).toHaveAttribute("data-active", "true");
+      await trigger.click();
+      await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "All Services" })).toHaveAttribute("aria-current", "page");
+    }
   });
 
   test("TC-2.5-06: card images are lazy with reserved size; no 'Sample image' badge in production", async ({ page }) => {

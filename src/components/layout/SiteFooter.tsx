@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { buildNav, ctaFor, pageReady, serviceHref, type Readiness } from "@/content/navigation";
-import { services } from "@/content/services";
+import { detailServices } from "@/content/services";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui";
 import { Logo } from "./Logo";
@@ -54,7 +54,7 @@ export function SiteFooter({ ready = pageReady }: { ready?: Readiness }) {
           {ready.serviceDetails && (
             <Group title="Services">
               <ul className="space-y-3">
-                {services.map((s) => (
+                {detailServices().map((s) => (
                   <li key={s.slug}>
                     <Link href={serviceHref(s.slug)} className={linkClass}>
                       {s.name}
