@@ -38,3 +38,17 @@ Opens on http://localhost:3000. The port is set in the `dev` and `start` scripts
 | `npm run test:watch` | Unit tests in watch mode |
 
 Tests sit next to the code they test, named `*.test.tsx`.
+
+## Styling and design tokens
+
+- Brand tokens live in [`src/styles/tokens.css`](src/styles/tokens.css) (Tailwind 4 `@theme`), imported by `src/app/globals.css`.
+  Use the utilities they create: `bg-midnight`, `text-gold-dark`, `text-hero` … `text-label`, `font-heading`,
+  `rounded-control` / `rounded-card` / `rounded-feature`, `shadow-card` / `shadow-raised`, `max-w-content`,
+  `px-site`, `py-section`, `gap-card`.
+- **This file is the master copy.** `exposphere-admin/src/styles/tokens.css` must stay identical: change it here, then copy it.
+- Colour rules (checked by `tokens.test.ts`): Champagne Gold is never text on white/ivory (use `gold-dark`); secondary
+  text uses `slate` on white, `slate-on-light` on ivory, `slate-on-dark` on navy.
+- Mark dark sections with `data-surface="dark"` so keyboard focus rings switch from navy to gold.
+- Fonts: Manrope (headings) and Inter (body) via `next/font/google`, self-hosted at build time (the first build needs internet).
+- No dark mode. Animations and transitions are switched off for users who prefer reduced motion.
+- **Preview:** run `npm run dev` and open http://localhost:3000/design-system (development only; 404 in production builds).
