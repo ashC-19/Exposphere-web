@@ -63,6 +63,11 @@ One-time setup after `npm ci`: download the test browser with `npx playwright in
 desktop (1440), tablet (768) and mobile (375) widths. Accessibility is scanned with `@axe-core/playwright`
 (WCAG 2.2 AA tags). Reports and traces of failed tests go to `test-results/` (git-ignored).
 
+Optional runs (PowerShell: set the variable first, e.g. `$env:E2E_EDGE=1; npx playwright test`):
+- `E2E_EDGE=1` also runs the suite in the installed Microsoft Edge (`edge-desktop`, `edge-mobile`); no download.
+- `E2E_PERF=1 npx playwright test e2e/perf.spec.ts --project=desktop` prints indicative LCP, CLS and blocking time
+  for four pages, mobile (slowed CPU and network) and desktop. Not a Lighthouse replacement (Phase 6).
+
 ## Site content and navigation
 
 - `src/content/site.ts`: company name, tagline, contact details, social links.
