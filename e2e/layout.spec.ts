@@ -34,25 +34,24 @@ test.describe("Shared layout (2.1)", () => {
 
   test("TC-2.1-12: header height is constant while scrolling and nothing shifts", async ({ page }) => {
     await page.goto("/");
+    await page.waitForLoadState("networkidle");
     const header = page.getByRole("banner");
     const before = (await header.boundingBox())!.height;
+    // Count only shifts from the scroll onwards; load-time shifts are TC-2.8-18 (≤ 0.1).
+    await page.evaluate(() => {
+      (window as unknown as { scrollCls: number }).scrollCls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[])
+          if (!e.hadRecentInput) (window as unknown as { scrollCls: number }).scrollCls += e.value;
+      }).observe({ type: "layout-shift" });
+    });
     await page.mouse.wheel(0, 900);
-    await page.waitForTimeout(400);
-    const box = (await header.boundingBox())!;
-    expect(box.height).toBe(before);
-    expect(box.y).toBe(0); // sticky: still visible at the top
-    const cls = await page.evaluate(
-      () =>
-        new Promise<number>((resolve) => {
-          let total = 0;
-          new PerformanceObserver((list) => {
-            for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[])
-              if (!e.hadRecentInput) total += e.value;
-          }).observe({ type: "layout-shift", buffered: true });
-          setTimeout(() => resolve(total), 300);
-        }),
-    );
-    expect(cls).toBe(0);
+    // Wait for the scroll to settle (a fixed 400 ms was flaky under full parallel load in 2.8).
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+    await expect.poll(async () => (await header.boundingBox())!.y).toBe(0); // sticky: still visible at the top
+    expect((await header.boundingBox())!.height).toBe(before);
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => (window as unknown as { scrollCls: number }).scrollCls)).toBe(0);
   });
 
   test("TC-2.1-13: reduced motion removes the header colour transition", async ({ page }) => {

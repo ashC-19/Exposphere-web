@@ -12,5 +12,6 @@ describe("Branded 404 page", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Page not found");
     expect(screen.getByRole("link", { name: "Go to the homepage" })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: "View all services" })).toHaveAttribute("href", "/services");
+    expect(screen.getByRole("link", { name: "Contact us" })).toHaveAttribute("href", "/contact");
   });
 });

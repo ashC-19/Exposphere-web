@@ -4,10 +4,11 @@ import { BackendStatus } from "@/components/BackendStatus";
 import { Mail } from "lucide-react";
 import { Button, Container, Heading, Icon, Section, Spinner, Text, TextArea, TextField } from "@/components/ui";
 import { bodyScale, colours, radii, shadows, typeScale } from "./preview-data";
+import { ComponentsPreview } from "./ComponentsPreview";
 
 // Development-only reference of the design tokens (sub-module 1.4). Never linked; 404 in production.
 export const metadata: Metadata = {
-  title: "Design system · ExpoSphere (development only)",
+  title: "Design system (development only)",
   robots: { index: false, follow: false },
 };
 
@@ -170,6 +171,12 @@ export default function DesignSystemPage() {
               <Spinner label="Loading sample" />
             </p>
           </div>
+        </Container>
+      </Section>
+
+      <Section tone="ivory" aria-labelledby="cards">
+        <Container>
+          <ComponentsPreview />
         </Container>
       </Section>
     </main>

@@ -32,6 +32,20 @@ describe("design system preview page", () => {
     expect(screen.getByText("Checking backend…")).toBeTruthy();
   });
 
+  it("shows the Phase 2 components (2.8): cards, breadcrumbs, form controls, error summary, badge", () => {
+    vi.stubEnv("NODE_ENV", "development");
+    render(<DesignSystemPage />);
+    expect(screen.getByRole("heading", { level: 2, name: "Cards and navigation" })).toBeTruthy();
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 3, name: "Sample card" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Form controls" })).toBeTruthy();
+    expect(screen.getByRole("radiogroup")).toBeTruthy();
+    expect(screen.getByRole("combobox", { name: /Service/ })).toBeTruthy();
+    expect(screen.getByLabelText(/Event date/)).toHaveAttribute("type", "date");
+    expect(screen.getByRole("alert")).toBeTruthy();
+    expect(screen.getAllByText("Sample image").length).toBeGreaterThan(0);
+  });
+
   it("is not available in production", () => {
     vi.stubEnv("NODE_ENV", "production");
     expect(() => render(<DesignSystemPage />)).toThrow("NEXT_NOT_FOUND");

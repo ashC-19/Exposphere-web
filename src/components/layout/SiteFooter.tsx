@@ -15,7 +15,8 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-const linkClass = "text-small text-white/90 underline-offset-4 hover:text-white hover:underline";
+// min 24 × 24 px targets (WCAG 2.2 SC 2.5.8).
+const linkClass = "inline-flex min-h-6 min-w-6 items-center text-small text-white/90 underline-offset-4 hover:text-white hover:underline";
 
 export function SiteFooter({ ready = pageReady }: { ready?: Readiness }) {
   const explore = buildNav(ready);
@@ -29,7 +30,7 @@ export function SiteFooter({ ready = pageReady }: { ready?: Readiness }) {
           <div>
             {/* The interim logo's navy "EXP" is unreadable on navy: show it on a small ivory panel (Q-2.1-1). */}
             <div className="inline-flex rounded-card bg-ivory px-4 py-3">
-              <Logo />
+              <Logo preload={false} />
             </div>
             <p className="mt-5 font-body text-label font-semibold uppercase tracking-widest text-gold">{site.tagline}</p>
             {cta && (
@@ -40,7 +41,7 @@ export function SiteFooter({ ready = pageReady }: { ready?: Readiness }) {
           </div>
           {explore.length > 0 && (
             <Group title="Explore">
-              <ul className="space-y-3">
+              <ul className="space-y-2">
                 {explore.map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className={linkClass}>
@@ -53,7 +54,7 @@ export function SiteFooter({ ready = pageReady }: { ready?: Readiness }) {
           )}
           {ready.serviceDetails && (
             <Group title="Services">
-              <ul className="space-y-3">
+              <ul className="space-y-2">
                 {detailServices().map((s) => (
                   <li key={s.slug}>
                     <Link href={serviceHref(s.slug)} className={linkClass}>
@@ -65,7 +66,7 @@ export function SiteFooter({ ready = pageReady }: { ready?: Readiness }) {
             </Group>
           )}
           <Group title="Get in Touch">
-            <ul className="space-y-3">
+            <ul className="space-y-2">
               <li>
                 <a href={`mailto:${site.contact.email}`} className={linkClass}>
                   {site.contact.email}
@@ -82,7 +83,7 @@ export function SiteFooter({ ready = pageReady }: { ready?: Readiness }) {
             </ul>
           </Group>
           <Group title="Follow Us">
-            <ul className="space-y-3">
+            <ul className="space-y-2">
               {site.social.map((s) => (
                 <li key={s.label}>
                   <a href={s.href} className={linkClass}>

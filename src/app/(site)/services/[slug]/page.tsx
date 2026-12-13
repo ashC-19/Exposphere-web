@@ -86,7 +86,7 @@ export default async function ServicePage({ params }: Props) {
               <Heading level={2} size="h3" id="related">
                 Related services
               </Heading>
-              <Link href="/services" className="text-small font-semibold text-gold-dark underline underline-offset-4">
+              <Link href="/services" className="inline-flex min-h-6 items-center text-small font-semibold text-gold-dark underline underline-offset-4">
                 All services
               </Link>
             </div>

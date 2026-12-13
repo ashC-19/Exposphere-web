@@ -27,6 +27,11 @@ describe("SiteFooter", () => {
     expect(screen.getByText(`© ${new Date().getFullYear()} ExpoSphere Events Private Limited`)).toBeInTheDocument();
   });
 
+  it("TC-2.8-13: the footer logo is lazy (only the header logo is preloaded)", () => {
+    const { container } = render(<SiteFooter ready={allReady} />);
+    expect(container.querySelector('a[aria-label="ExpoSphere – home"] img')).toHaveAttribute("loading", "lazy");
+  });
+
   it("TC-2.1-20: exact contact data, no WhatsApp or business hours", () => {
     render(<SiteFooter ready={allReady} />);
     const contact = group("Get in Touch");

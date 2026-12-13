@@ -18,6 +18,11 @@ export function NotFoundContent() {
             View all services
           </Button>
         )}
+        {pageReady.contact && (
+          <Button href="/contact" variant="text" arrow>
+            Contact us
+          </Button>
+        )}
       </div>
     </Container>
   );

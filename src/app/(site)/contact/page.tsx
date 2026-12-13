@@ -24,14 +24,16 @@ export default function ContactPage() {
         </Container>
       </Section>
       <Container className="py-section">
-        {/* Form first in the source (mobile order and focus order); details move left on desktop (Q-2.7-6). */}
+        {/* Form first in the source (mobile order and focus order); details move left on desktop (Q-2.7-6).
+            Explicit grid columns, not `order`: a slow device can paint before the details arrive, and the form
+            must already sit in its own column then (2.8: `order` caused a 0.21 layout shift at 8× CPU). */}
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
-          <div className="lg:order-2">
+          <div className="lg:col-start-2 lg:row-start-1">
             <Suspense fallback={<ContactEnquiryFallback />}>
               <ContactEnquiry />
             </Suspense>
           </div>
-          <div className="lg:order-1">
+          <div className="lg:col-start-1 lg:row-start-1">
             <ContactDetails />
           </div>
         </div>

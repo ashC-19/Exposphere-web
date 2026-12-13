@@ -18,7 +18,7 @@ export function Breadcrumbs({ items, tone = "light", className }: { items: Crumb
                   {item.label}
                 </span>
               ) : (
-                <Link href={item.href} className={cx("underline-offset-4 hover:underline", tone === "dark" ? "text-slate-on-dark" : "text-slate-on-light")}>
+                <Link href={item.href} className={cx("inline-flex min-h-6 items-center underline-offset-4 hover:underline", tone === "dark" ? "text-slate-on-dark" : "text-slate-on-light")}>
                   {item.label}
                 </Link>
               )}

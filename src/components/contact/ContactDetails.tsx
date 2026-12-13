@@ -28,7 +28,7 @@ export function ContactDetails() {
           <MapPin aria-hidden="true" size={20} strokeWidth={1.75} className="mt-0.5 shrink-0 text-gold-dark" />
           <div>
             <address className="not-italic">{site.contact.address}</address>
-            <a href={mapsHref} className="mt-1 inline-block text-small text-gold-dark underline underline-offset-4">
+            <a href={mapsHref} className="mt-1 inline-flex min-h-6 items-center text-small text-gold-dark underline underline-offset-4">
               Open in Google Maps
             </a>
           </div>
