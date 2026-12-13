@@ -30,6 +30,18 @@ export const home = {
       placeholder: true,
     } satisfies ContentImage,
   },
+  // Reuses the Services page hero photo (no extra download).
+  differentiatorsImage: {
+    src: "/images/placeholder/services-hero.jpg",
+    alt: "Stage lights shining across a dark event venue",
+    placeholder: true,
+  } satisfies ContentImage,
+  approachCta: "Discover Our Approach",
+  // Draft (Claude); spec gives no final-CTA copy.
+  finalCta: {
+    heading: "Let's Bring Your Vision to Life.",
+    text: "Share your brief and we'll start the conversation.",
+  },
   services: {
     heading: "Experiences Designed Around Your Vision.",
     intro: "From exhibitions and corporate events to weddings, entertainment and sport, explore what we do.",

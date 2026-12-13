@@ -12,4 +12,14 @@ describe("Differentiators (shared, 2.3 / 2.4)", () => {
     for (const item of items) expect(item.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     expect(container.querySelector("section")).toHaveAttribute("data-surface", "dark");
   });
+
+  it("shows an optional placeholder image and extra content (homepage CTA)", () => {
+    render(
+      <Differentiators image={{ src: "/images/placeholder/services-hero.jpg", alt: "Stage lights in a dark venue", placeholder: true }}>
+        <a href="/about#approach">Discover Our Approach</a>
+      </Differentiators>,
+    );
+    expect(screen.getByRole("img", { name: "Stage lights in a dark venue" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Discover Our Approach" })).toHaveAttribute("href", "/about#approach");
+  });
 });

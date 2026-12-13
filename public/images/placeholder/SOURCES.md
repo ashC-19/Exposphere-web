@@ -19,3 +19,10 @@ Downloaded 2026-12-13 (owner-approved) from `images.unsplash.com` at 1600 px wid
 | `services-hero.jpg` | Blue stage lights in a dark venue | Family Life | https://unsplash.com/photos/ONYijuqr8aw |
 | `home-hero.jpg` | Audience in silhouette watching a speaker on a large screen (2.2, owner's pick of 3) | Kevin Gonzalez | https://unsplash.com/photos/-NXNaE9lu6w |
 | `home-about.jpg` | Banquet hall with round tables set for dinner, no people (2.2) | Filip Rankovic Grobgaard | https://unsplash.com/photos/EJQnHC6GEe8 |
+
+**Reused (no new download):** `services-hero.jpg` also appears in the homepage "Why Choose ExpoSphere?" section (2.3); `home-about.jpg` also on the About page (2.4).
+
+## Placeholder logos (2.3)
+`logos/*.svg` — six fictional wordmarks ("Sample Client Co.", "Example Events Ltd", "Sample Brands Group", "Example Retail Co.",
+"Sample Expo Partners", "Example Hospitality") drawn in the project (plain shapes and text, no scripts). Not real companies.
+Filtered out of production builds; replace with permission-cleared client logos before launch.

@@ -1,5 +1,7 @@
 import { ClipboardList, Lightbulb, ScanSearch, Workflow, type LucideIcon } from "lucide-react";
-import { Container, Heading, Section, Text } from "@/components/ui";
+import Image from "next/image";
+import { Container, Heading, PlaceholderBadge, Section, Text } from "@/components/ui";
+import type { ContentImage } from "@/content/services";
 import { differentiators, type DifferentiatorIcon } from "@/content/differentiators";
 
 const icons: Record<DifferentiatorIcon, LucideIcon> = {
@@ -10,7 +12,7 @@ const icons: Record<DifferentiatorIcon, LucideIcon> = {
 };
 
 /** "Why Choose ExpoSphere?" on Deep Navy. Shared by About (2.4) and the homepage (2.3). */
-export function Differentiators({ children }: { children?: React.ReactNode }) {
+export function Differentiators({ image, children }: { image?: ContentImage; children?: React.ReactNode }) {
   const d = differentiators;
   return (
     <Section tone="deep-navy">
@@ -24,6 +26,12 @@ export function Differentiators({ children }: { children?: React.ReactNode }) {
             {d.statement}
           </Text>
           {children}
+          {image && (
+            <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-feature">
+              {image.placeholder && <PlaceholderBadge label="Sample image" />}
+              <Image src={image.src} alt={image.alt} width={1600} height={900} sizes="(min-width: 1024px) 40vw, 100vw" className="h-full w-full object-cover" />
+            </div>
+          )}
         </div>
         <ul className="grid gap-8 sm:grid-cols-2 lg:col-span-7 lg:gap-10">
           {d.items.map((item) => {

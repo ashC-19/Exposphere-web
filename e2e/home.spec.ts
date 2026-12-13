@@ -32,8 +32,9 @@ test.describe("Homepage (2.2)", () => {
       expect(box.height).toBeGreaterThanOrEqual(560);
       expect(box.height).toBeLessThanOrEqual(720);
     }
-    await expect(page.getByRole("main").getByRole("link", { name: /Discuss Your Event/ })).toBeInViewport();
-    await expect(page.getByRole("link", { name: /Explore Our Services/ })).toBeInViewport();
+    const hero = page.locator("main section").first();
+    await expect(hero.getByRole("link", { name: /Discuss Your Event/ })).toBeInViewport();
+    await expect(hero.getByRole("link", { name: /Explore Our Services/ })).toBeInViewport();
   });
 
   test("TC-2.2-07: reduced motion — hero entrance and scroll indicator are static", async ({ page }) => {
@@ -94,6 +95,29 @@ test.describe("Homepage (2.2)", () => {
       await page.keyboard.press("Tab");
     }
     expect(await page.evaluate(() => document.activeElement?.textContent)).toMatch(/View All Services/);
+  });
+
+  test("TC-2.3-13: no figures or statistics anywhere on the homepage", async ({ page }) => {
+    await page.goto("/");
+    expect(await page.getByRole("main").innerText()).not.toMatch(/\d/);
+  });
+
+  test("TC-2.3-17: every homepage link inside main reaches a 200 page", async ({ page, request }) => {
+    await page.goto("/");
+    const hrefs = [...new Set(await page.locator("main a[href^='/']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!.split("#")[0])))];
+    expect(hrefs).toEqual(expect.arrayContaining(["/contact", "/services", "/about"]));
+    for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
+    await page.mouse.wheel(0, 3000);
+    await expect(page.getByRole("banner")).toHaveAttribute("data-state", "solid");
+  });
+
+  test("TC-2.3-12: production build shows no placeholder trust content or sample badges", async ({ page }) => {
+    // E2E runs `next build && next start`; all trust records are placeholders, so the section must be absent.
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Trusted Relationships. Meaningful Experiences." })).toHaveCount(0);
+    await expect(page.locator("main figure")).toHaveCount(0);
+    await expect(page.getByText(/Sample (content|image)/)).toHaveCount(0);
+    await expect(page.getByText(/^(Sample|Example) (Client|Events|Brands|Retail|Expo|Hospitality|Person)/)).toHaveCount(0);
   });
 
   test("TC-2.2-18 + a11y: title, solid header, no WCAG 2.2 AA violations", async ({ page }) => {
