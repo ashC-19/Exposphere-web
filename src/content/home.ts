@@ -9,7 +9,7 @@ export const home = {
     "ExpoSphere Events, Mumbai: exhibitions and trade shows, corporate events, luxury weddings, concerts, brand activations, festivals, fashion shows and sports events.",
   hero: {
     eyebrow: "Exhibitions · Corporate Events · Brand Activations",
-    headline: "Your Vision. Our Expertise. Experiences That Matter.",
+    headline: "Creating Experiences That Move Businesses & People", // live site, 2026-12-13 (Batch 16)
     text: "Premium exhibitions, events, entertainment and business platforms designed to create measurable impact.",
     image: {
       src: "/images/placeholder/home-hero.jpg",

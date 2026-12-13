@@ -1,17 +1,25 @@
 import { ChevronDown } from "lucide-react";
 import { Button, Container, Heading, HeroMedia } from "@/components/ui";
-import { pageReady, type Readiness } from "@/content/navigation";
+import { HOME_HEADER_TRANSPARENT, pageReady, type Readiness } from "@/content/navigation";
+import { cx } from "@/components/ui/cx";
 import { home } from "@/content/home";
 
-// Hero (2.2): solid header above (HOME_HEADER_TRANSPARENT = false), so the height excludes the header.
-export function HomeHero({ ready = pageReady }: { ready?: Readiness }) {
+// Hero (2.2). With the transparent header (Batch 16) the hero runs up under it (header 4 rem / 4.5 rem from 1024 px),
+// so its height includes the header; otherwise it sits below a solid header.
+export function HomeHero({ ready = pageReady, underHeader = HOME_HEADER_TRANSPARENT }: { ready?: Readiness; underHeader?: boolean }) {
   const { hero } = home;
   return (
     <section
       data-surface="dark"
-      className="relative isolate flex min-h-[clamp(560px,calc(100svh-4.5rem),720px)] items-center overflow-hidden bg-midnight text-white lg:min-h-[clamp(600px,calc(100svh-5rem),760px)]"
+      data-under-header={underHeader || undefined}
+      className={cx(
+        "relative isolate flex items-center overflow-hidden bg-midnight text-white",
+        underHeader
+          ? "-mt-16 min-h-[clamp(624px,100svh,784px)] pt-16 lg:-mt-18 lg:min-h-[clamp(672px,100svh,832px)] lg:pt-18"
+          : "min-h-[clamp(560px,calc(100svh-4.5rem),720px)] lg:min-h-[clamp(600px,calc(100svh-5rem),760px)]",
+      )}
     >
-      <HeroMedia image={hero.image} fade />
+      <HeroMedia image={hero.image} fade topScrim={underHeader} />
       <Container className="py-16 lg:py-24">
         <div className="max-w-3xl animate-hero-in">
           <p className="text-label font-semibold uppercase tracking-widest text-gold">{hero.eyebrow}</p>

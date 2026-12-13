@@ -1,0 +1,135 @@
+{
+  "title": "Privacy Policy",
+  "placeholder": true,
+  "updated": "[PLACEHOLDER: effective date]",
+  "intro": "This Privacy Policy explains how ExpoSphere Events Private Limited (“ExpoSphere”, “we”, “us”) collects, uses and protects personal data when you visit exposphere.in (the “Website”) or contact us through it.",
+  "sections": [
+    {
+      "heading": "1. Who we are",
+      "paragraphs": [
+        "ExpoSphere Events Private Limited is an events, exhibitions and entertainment company based in Mumbai, India. For the purposes of the Digital Personal Data Protection Act, 2023 (“DPDP Act”), we are the Data Fiduciary for the personal data described in this policy.",
+        "Corporate Identification Number: [PLACEHOLDER: CIN]. Registered office: [PLACEHOLDER: registered office address, if different from the address below]."
+      ],
+      "list": [
+        "Email: info@exposphere.in",
+        "Phone: +91 75063 83386",
+        "Address: Shivlane, Versova, Andheri West, Mumbai-400061"
+      ]
+    },
+    {
+      "heading": "2. Personal data we collect",
+      "paragraphs": [
+        "We collect only the personal data you choose to give us, mainly through the enquiry form on our Contact page:"
+      ],
+      "list": [
+        "Required: your full name, email address, enquiry type and message.",
+        "Optional: your phone number, organisation, the service you are interested in and, depending on the enquiry type, event details (date, location, expected audience, budget), a proposal deadline, a project reference or a partnership type.",
+        "Anything you include when you email or call us."
+      ]
+    },
+    {
+      "heading": "3. What we do not collect",
+      "paragraphs": [
+        "The Website has no user accounts and takes no payments. We do not ask for sensitive information such as financial, health or government identity details; please do not include it in your message."
+      ]
+    },
+    {
+      "heading": "4. Information collected automatically",
+      "paragraphs": [
+        "When you visit the Website, our hosting provider may record technical information such as your IP address, browser type, the pages you request and the time of your visit. We use it only to run and secure the Website. [PLACEHOLDER: confirm hosting logs and how long they are kept.]",
+        "The Website does not currently use cookies for analytics or advertising. [PLACEHOLDER: if Google Analytics or any other cookie-based tool is enabled at launch, describe it here and add a consent option before it is turned on.]"
+      ]
+    },
+    {
+      "heading": "5. Why we use your personal data",
+      "list": [
+        "To respond to your enquiry and discuss your event, proposal, project or partnership.",
+        "To prepare quotations and proposals you ask for.",
+        "To keep a record of enquiries and our communication with you.",
+        "To protect the Website and our enquiry process from spam and misuse.",
+        "To comply with our legal obligations."
+      ],
+      "paragraphs": [
+        "We do not sell your personal data, and we do not send you marketing messages unless you ask for them. [PLACEHOLDER: confirm whether a newsletter sign-up will be offered; if so, describe it here.]"
+      ]
+    },
+    {
+      "heading": "6. Consent",
+      "paragraphs": [
+        "We process the personal data you submit on the basis of your consent, given when you send your enquiry, and for other uses permitted by the DPDP Act. You can withdraw your consent at any time by emailing us at info@exposphere.in. Withdrawal does not affect processing that happened before it, but we may no longer be able to respond to your enquiry."
+      ]
+    },
+    {
+      "heading": "7. Who we share it with",
+      "list": [
+        "ExpoSphere staff who handle enquiries.",
+        "Service providers that host the Website and our database or deliver our email, acting on our instructions under contract. [PLACEHOLDER: name the hosting provider and email service and where they process data.]",
+        "Event partners or vendors, only when needed for your event and with your agreement.",
+        "Government or law-enforcement authorities, where the law requires it."
+      ]
+    },
+    {
+      "heading": "8. Where your data is stored",
+      "paragraphs": [
+        "[PLACEHOLDER: country or region where the Website and database are hosted.] If personal data is transferred outside India, we will do so only as permitted under the DPDP Act and any restrictions notified by the Government of India."
+      ]
+    },
+    {
+      "heading": "9. How long we keep it",
+      "paragraphs": [
+        "We keep personal data only as long as needed for the purposes above or as required by law, and then delete or anonymise it. [PLACEHOLDER: retention periods, for example how long enquiries that do not lead to an engagement are kept.]"
+      ]
+    },
+    {
+      "heading": "10. How we protect it",
+      "paragraphs": [
+        "We use reasonable security safeguards, including an encrypted (HTTPS) connection to the Website and access to enquiry records restricted to authorised staff. No method of transmission or storage is completely secure. If a personal data breach occurs, we will notify the Data Protection Board of India and affected people as the law requires."
+      ]
+    },
+    {
+      "heading": "11. Your rights",
+      "paragraphs": [
+        "Under the DPDP Act you have the right to:"
+      ],
+      "list": [
+        "obtain a summary of the personal data we hold about you and how we process it;",
+        "ask us to correct, complete, update or erase your personal data;",
+        "withdraw your consent;",
+        "have your grievances addressed; and",
+        "nominate another person to exercise these rights if you die or become incapable of doing so."
+      ]
+    },
+    {
+      "heading": "12. Grievance Officer",
+      "paragraphs": [
+        "To exercise your rights or raise a concern about how we handle personal data, contact our Grievance Officer: [PLACEHOLDER: name and designation], info@exposphere.in, Shivlane, Versova, Andheri West, Mumbai-400061. We will respond within [PLACEHOLDER: response time] or any shorter period required by law. If you are not satisfied with our response, you may complain to the Data Protection Board of India."
+      ]
+    },
+    {
+      "heading": "13. Children",
+      "paragraphs": [
+        "The Website is intended for businesses and adults. It is not directed at anyone under 18, and we do not knowingly collect children’s personal data. If you believe a child has sent us personal data, please contact us and we will delete it."
+      ]
+    },
+    {
+      "heading": "14. Links to other websites",
+      "paragraphs": [
+        "The Website links to other services, such as our social media pages and Google Maps. Their own privacy policies apply when you visit them."
+      ]
+    },
+    {
+      "heading": "15. Changes to this policy",
+      "paragraphs": [
+        "We may update this Privacy Policy from time to time. The effective date at the top shows when it last changed, and significant changes will be highlighted on the Website."
+      ]
+    },
+    {
+      "heading": "16. Contact us",
+      "list": [
+        "Email: info@exposphere.in",
+        "Phone: +91 75063 83386",
+        "Address: Shivlane, Versova, Andheri West, Mumbai-400061"
+      ]
+    }
+  ]
+}

@@ -43,7 +43,7 @@ export function SiteHeader({ ready = pageReady, transparentOnHome = HOME_HEADER_
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-content items-center justify-between gap-6 px-site lg:h-18">
-        <Logo />
+        <Logo tone={transparent ? "dark" : "light"} />
         {items.length > 0 && (
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-8">

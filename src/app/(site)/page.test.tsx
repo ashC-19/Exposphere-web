@@ -15,7 +15,7 @@ describe("Homepage (2.2)", () => {
     const { container } = render(<Home />);
     const h = [...container.querySelectorAll("section")].map((s) => s.querySelector("h1, h2")?.textContent);
     expect(h).toEqual([
-      "Your Vision. Our Expertise. Experiences That Matter.",
+      "Creating Experiences That Move Businesses & People",
       "More Than Events. We Create Experiences.",
       "Experiences Designed Around Your Vision.",
       "Why Choose ExpoSphere?",

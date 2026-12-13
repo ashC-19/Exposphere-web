@@ -28,10 +28,7 @@ export function SiteFooter({ ready = pageReady }: { ready?: Readiness }) {
       <div className="mx-auto w-full max-w-content px-site py-section">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)] lg:gap-8">
           <div>
-            {/* The interim logo's navy "EXP" is unreadable on navy: show it on a small ivory panel (Q-2.1-1). */}
-            <div className="inline-flex rounded-card bg-ivory px-4 py-3">
-              <Logo preload={false} />
-            </div>
+            <Logo tone="dark" preload={false} />
             <p className="mt-5 font-body text-label font-semibold uppercase tracking-widest text-gold">{site.tagline}</p>
             {cta && (
               <Button href={cta.href} arrow className="mt-6">

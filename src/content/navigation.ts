@@ -24,8 +24,8 @@ export const allReady: Readiness = {
   contact: true,
 };
 
-// The homepage header turns transparent over the hero only once a dark-background logo exists (Q-2.1-1).
-export const HOME_HEADER_TRANSPARENT = false;
+// The homepage header is transparent over the hero (Q-2.1-1), on since the interim dark logo (Batch 16).
+export const HOME_HEADER_TRANSPARENT = true;
 
 export type NavLink = { label: string; href: string };
 export type NavItem = NavLink & { children?: NavLink[] };

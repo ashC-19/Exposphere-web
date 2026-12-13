@@ -7,7 +7,7 @@ describe("HomeHero (2.2)", () => {
   it("TC-2.2-01/02: one h1, the label, supporting text and both CTAs", () => {
     render(<HomeHero ready={allReady} />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Your Vision\. Our Expertise\. Experiences That Matter\.$/);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Creating Experiences That Move Businesses & People$/);
     expect(screen.getByText(/designed to create measurable impact\.$/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Discuss Your Event/ })).toHaveAttribute("href", "/contact");
     expect(screen.getByRole("link", { name: /Explore Our Services/ })).toHaveAttribute("href", "/services");

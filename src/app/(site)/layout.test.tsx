@@ -30,7 +30,7 @@ describe("Temporary homepage hero (until 2.2)", () => {
     render(<Home />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1).toHaveTextContent("Your Vision. Our Expertise. Experiences That Matter.");
+    expect(h1).toHaveTextContent("Creating Experiences That Move Businesses & People");
     expect(h1.closest("[data-surface='dark']")).not.toBeNull();
     expect(screen.queryByText("Checking backend…")).toBeNull();
   });

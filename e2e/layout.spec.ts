@@ -27,9 +27,28 @@ test.describe("Shared layout (2.1)", () => {
     await expect(page.getByRole("banner").getByRole("link", { name: "ExpoSphere – home" }).first()).toHaveAttribute("href", "/");
   });
 
-  test("TC-2.1-10/11: homepage header is solid at the top while transparency is off", async ({ page }) => {
+  test("TC-2.1-10 / TC-16-03/04: homepage header is transparent over the hero, solid after scrolling", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("banner")).toHaveAttribute("data-state", "solid");
+    const header = page.getByRole("banner");
+    await expect(header).toHaveAttribute("data-state", "transparent");
+    await expect(header.getByRole("link", { name: "ExpoSphere – home" }).locator("img")).toHaveAttribute("src", /logo-wordmark-dark/);
+    const height = (await header.boundingBox())!.height;
+    // The hero runs up under the header: it starts at the very top of the page.
+    expect((await page.locator("main section").first().boundingBox())!.y).toBe(0);
+    await page.mouse.wheel(0, 600);
+    await expect(header).toHaveAttribute("data-state", "solid");
+    await expect(header.getByRole("link", { name: "ExpoSphere – home" }).locator("img")).toHaveAttribute("src", /logo-wordmark\.png/);
+    expect((await header.boundingBox())!.height).toBe(height);
+  });
+
+  test("TC-16-06: the menu button is visible and works on the transparent homepage header", async ({ page }) => {
+    test.skip(page.viewportSize()!.width >= 1024, "Overlay menu is below 1024 px only");
+    await page.goto("/");
+    const open = page.getByRole("button", { name: "Open menu" });
+    await expect(open).toBeVisible();
+    expect(await open.evaluate((b) => getComputedStyle(b).color)).toBe("rgb(255, 255, 255)");
+    await open.click();
+    await expect(page.getByRole("dialog", { name: "Menu" })).toBeVisible();
   });
 
   test("TC-2.1-12: header height is constant while scrolling and nothing shifts", async ({ page }) => {

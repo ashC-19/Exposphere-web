@@ -22,7 +22,7 @@ test.describe("Site-wide (2.8)", () => {
       expect((await page.goto(route))!.status(), route).toBe(200);
       expect((await page.reload())!.status(), `${route} refresh`).toBe(200);
       await expect(page.getByRole("link", { name: "Skip to main content" })).toHaveCount(1);
-      await expect(page.getByRole("banner")).toHaveAttribute("data-state", "solid");
+      await expect(page.getByRole("banner")).toHaveAttribute("data-state", route === "/" ? "transparent" : "solid");
       await expect(page.locator("main#main")).toHaveCount(1);
       await expect(page.getByRole("contentinfo")).toHaveCount(1);
       await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -53,7 +53,7 @@ test.describe("Site-wide (2.8)", () => {
   });
 
   test("TC-2.8-04/05: branded 404 with noindex and links; admin and design-system are 404; no admin links", async ({ page, request }) => {
-    for (const url of ["/no-such-page", "/admin", "/design-system", "/services/not-a-service"]) {
+    for (const url of ["/no-such-page", "/admin", "/design-system", "/services/not-a-service", "/privacy", "/terms"]) {
       expect((await request.get(url)).status(), url).toBe(404);
     }
     await page.goto("/no-such-page");

@@ -7,7 +7,7 @@ const publicFile = (src: string) => existsSync(join(process.cwd(), "public", src
 
 describe("homepage content (2.2)", () => {
   it("TC-2.2-01: approved hero headline, exactly", () => {
-    expect(home.hero.headline).toBe("Your Vision. Our Expertise. Experiences That Matter.");
+    expect(home.hero.headline).toBe("Creating Experiences That Move Businesses & People");
   });
 
   it("hero supporting line is the live-site text, verbatim", () => {

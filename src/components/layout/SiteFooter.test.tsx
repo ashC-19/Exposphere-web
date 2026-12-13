@@ -32,6 +32,13 @@ describe("SiteFooter", () => {
     expect(container.querySelector('a[aria-label="ExpoSphere – home"] img')).toHaveAttribute("loading", "lazy");
   });
 
+  it("TC-16-02: the footer shows the dark-background logo directly on navy (no ivory panel)", () => {
+    const { container } = render(<SiteFooter ready={allReady} />);
+    const logo = container.querySelector('a[aria-label="ExpoSphere – home"]')!;
+    expect(decodeURIComponent(logo.querySelector("img")!.getAttribute("src")!)).toMatch(/logo-wordmark-dark\.png/);
+    expect(logo.closest(".bg-ivory")).toBeNull();
+  });
+
   it("TC-2.1-20: exact contact data, no WhatsApp or business hours", () => {
     render(<SiteFooter ready={allReady} />);
     const contact = group("Get in Touch");

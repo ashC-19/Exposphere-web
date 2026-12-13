@@ -115,9 +115,24 @@ describe("SiteHeader", () => {
     expect(within(desktopNav()).getByRole("button", { name: "Services" })).toHaveAttribute("data-active", "true");
   });
 
-  it("TC-2.1-11: header is solid at scroll 0 when transparency is off (homepage, until a dark logo exists)", () => {
-    render(<SiteHeader ready={allReady} />);
+  it("TC-2.1-11: header is solid at scroll 0 when transparency is off", () => {
+    render(<SiteHeader ready={allReady} transparentOnHome={false} />);
     expect(screen.getByRole("banner")).toHaveAttribute("data-state", "solid");
+  });
+
+  it("TC-16-03: by default the homepage header is transparent with the dark logo, and solid with the light logo after scrolling", () => {
+    render(<SiteHeader ready={allReady} />);
+    const header = screen.getByRole("banner");
+    const logoSrc = () => decodeURIComponent(within(header).getByRole("link", { name: "ExpoSphere – home" }).querySelector("img")!.getAttribute("src")!);
+    expect(header).toHaveAttribute("data-state", "transparent");
+    expect(logoSrc()).toMatch(/logo-wordmark-dark\.png/);
+    act(() => {
+      Object.defineProperty(window, "scrollY", { value: 400, configurable: true });
+      fireEvent.scroll(window);
+    });
+    expect(header).toHaveAttribute("data-state", "solid");
+    expect(logoSrc()).toMatch(/logo-wordmark\.png/);
+    Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
   });
 
   it("TC-2.1-10 (unit): with transparency on, the homepage header is transparent at the top and solid after scrolling", () => {

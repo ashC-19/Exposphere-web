@@ -24,7 +24,11 @@ test.describe("Homepage (2.2)", () => {
   test("TC-2.2-06: hero height in range; CTAs visible without scrolling", async ({ page }) => {
     await page.goto("/");
     const { width } = page.viewportSize()!;
-    const box = (await page.locator("main section").first().boundingBox())!;
+    const section = page.locator("main section").first();
+    const full = (await section.boundingBox())!;
+    // With the transparent header (Batch 16) the hero runs under it: measure the part below the header.
+    const under = (await section.getAttribute("data-under-header")) === "true";
+    const box = { height: full.height - (under ? (await page.getByRole("banner").boundingBox())!.height : 0) };
     if (width >= 1024) {
       expect(box.height).toBeGreaterThanOrEqual(600);
       expect(box.height).toBeLessThanOrEqual(780);
@@ -120,10 +124,10 @@ test.describe("Homepage (2.2)", () => {
     await expect(page.getByText(/^(Sample|Example) (Client|Events|Brands|Retail|Expo|Hospitality|Person)/)).toHaveCount(0);
   });
 
-  test("TC-2.2-18 + a11y: title, solid header, no WCAG 2.2 AA violations", async ({ page }) => {
+  test("TC-2.2-18 + a11y: title, transparent header over the hero, no WCAG 2.2 AA violations", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveTitle("ExpoSphere · Where Every Moment Matters");
-    await expect(page.getByRole("banner")).toHaveAttribute("data-state", "solid");
+    await expect(page.getByRole("banner")).toHaveAttribute("data-state", "transparent");
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });

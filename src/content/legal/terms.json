@@ -1,0 +1,93 @@
+{
+  "title": "Terms of Use",
+  "placeholder": true,
+  "updated": "[PLACEHOLDER: effective date]",
+  "intro": "These Terms of Use govern your use of exposphere.in (the “Website”), operated by ExpoSphere Events Private Limited (“ExpoSphere”, “we”, “us”). By using the Website you agree to these terms. If you do not agree, please do not use the Website.",
+  "sections": [
+    {
+      "heading": "1. About us",
+      "paragraphs": [
+        "ExpoSphere Events Private Limited is an events, exhibitions and entertainment company based in Mumbai, India. Corporate Identification Number: [PLACEHOLDER: CIN]."
+      ],
+      "list": [
+        "Email: info@exposphere.in",
+        "Phone: +91 75063 83386",
+        "Address: Shivlane, Versova, Andheri West, Mumbai-400061"
+      ]
+    },
+    {
+      "heading": "2. Using the Website",
+      "paragraphs": [
+        "You may use the Website only for lawful purposes. You must not:"
+      ],
+      "list": [
+        "attempt to gain unauthorised access to the Website, its servers or its data;",
+        "disrupt or overload the Website, or introduce viruses or other harmful code;",
+        "use the enquiry form to send spam, unlawful content or information about other people without their permission;",
+        "copy or extract the Website’s content by automated means, except as permitted by law."
+      ]
+    },
+    {
+      "heading": "3. Enquiries",
+      "paragraphs": [
+        "Please give accurate information when you contact us. Sending an enquiry does not create a contract or reserve any date or service. Any services we provide are subject to a separate written proposal or agreement."
+      ]
+    },
+    {
+      "heading": "4. Information on the Website",
+      "paragraphs": [
+        "The Website gives general information about ExpoSphere and our services. We aim to keep it accurate and current, but it may change without notice and does not form an offer. [PLACEHOLDER: if any images on the Website are illustrative rather than ExpoSphere’s own work at launch, say so here.]"
+      ]
+    },
+    {
+      "heading": "5. Intellectual property",
+      "paragraphs": [
+        "The ExpoSphere name and logo, and the text, design and other content of the Website, belong to ExpoSphere or are used under licence. You may view and print pages for your own non-commercial use. Any other use, including copying, modifying or republishing, needs our written permission. Third-party content and images remain the property of their owners."
+      ]
+    },
+    {
+      "heading": "6. Links to other websites",
+      "paragraphs": [
+        "The Website links to websites we do not control, such as social media platforms and Google Maps. We are not responsible for their content or practices."
+      ]
+    },
+    {
+      "heading": "7. Disclaimer",
+      "paragraphs": [
+        "The Website is provided “as is” and “as available”. To the extent permitted by law, we give no warranties that it will be uninterrupted, error-free or free of harmful components."
+      ]
+    },
+    {
+      "heading": "8. Limitation of liability",
+      "paragraphs": [
+        "To the extent permitted by law, ExpoSphere is not liable for any indirect or consequential loss arising from your use of, or inability to use, the Website. Nothing in these terms limits liability that cannot be limited under applicable law."
+      ]
+    },
+    {
+      "heading": "9. Privacy",
+      "paragraphs": [
+        "Our Privacy Policy explains how we handle the personal data you give us through the Website."
+      ]
+    },
+    {
+      "heading": "10. Changes to these terms",
+      "paragraphs": [
+        "We may update these terms from time to time. The effective date at the top shows when they last changed. Continuing to use the Website after a change means you accept the updated terms."
+      ]
+    },
+    {
+      "heading": "11. Governing law",
+      "paragraphs": [
+        "These terms are governed by the laws of India. The courts at Mumbai have exclusive jurisdiction over any dispute arising from them. [PLACEHOLDER: confirm governing law and jurisdiction with the legal adviser.]"
+      ]
+    },
+    {
+      "heading": "12. Contact us",
+      "list": [
+        "Email: info@exposphere.in",
+        "Phone: +91 75063 83386",
+        "Address: Shivlane, Versova, Andheri West, Mumbai-400061"
+      ]
+    }
+  ]
+}
