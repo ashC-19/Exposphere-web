@@ -17,3 +17,5 @@ Downloaded 2026-12-13 (owner-approved) from `images.unsplash.com` at 1600 px wid
 | `services/fashion-shows.jpg` | Model on a lit runway | Inc inductgroup | https://unsplash.com/photos/DOFogY1j8x0 |
 | `services/sports-events.jpg` | Marathon runners on a city street | Mike Cox | https://unsplash.com/photos/laxDhpYqZZc |
 | `services-hero.jpg` | Blue stage lights in a dark venue | Family Life | https://unsplash.com/photos/ONYijuqr8aw |
+| `home-hero.jpg` | Audience in silhouette watching a speaker on a large screen (2.2, owner's pick of 3) | Kevin Gonzalez | https://unsplash.com/photos/-NXNaE9lu6w |
+| `home-about.jpg` | Banquet hall with round tables set for dinner, no people (2.2) | Filip Rankovic Grobgaard | https://unsplash.com/photos/EJQnHC6GEe8 |

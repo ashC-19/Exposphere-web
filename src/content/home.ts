@@ -1,0 +1,38 @@
+import type { ContentImage } from "./services";
+
+// Homepage copy (2.2). Headings: approved (Sections 1 & 2). Hero line and About paragraphs: exposphere.in, verbatim —
+// draft, needs approval (they contain client claims: "measurable impact", "innovative technology", "measurable
+// business outcomes"). Eyebrow and services intro: draft (Claude), confirmed service names only. Images: placeholders.
+export const home = {
+  metaTitle: "ExpoSphere · Where Every Moment Matters",
+  metaDescription:
+    "ExpoSphere Events, Mumbai: exhibitions and trade shows, corporate events, luxury weddings, concerts, brand activations, festivals, fashion shows and sports events.",
+  hero: {
+    eyebrow: "Exhibitions · Corporate Events · Brand Activations",
+    headline: "Your Vision. Our Expertise. Experiences That Matter.",
+    text: "Premium exhibitions, events, entertainment and business platforms designed to create measurable impact.",
+    image: {
+      src: "/images/placeholder/home-hero.jpg",
+      alt: "Audience watching a speaker on a large screen",
+      placeholder: true,
+    } satisfies ContentImage,
+  },
+  about: {
+    heading: "More Than Events. We Create Experiences.",
+    paragraphs: [
+      "ExpoSphere Events Private Limited is a Mumbai-based experiential events, exhibitions, entertainment, and brand activation company dedicated to creating impactful platforms that connect businesses, brands, industries, and audiences.",
+      "We specialize in conceptualizing, planning, organizing, and executing premium events across multiple industry segments. Our approach combines creativity, strategic planning, innovative technology, professional execution, and audience engagement to deliver memorable experiences and measurable business outcomes.",
+    ],
+    ctaLabel: "Discover Our Story",
+    image: {
+      src: "/images/placeholder/home-about.jpg",
+      alt: "Banquet hall with round tables set for dinner",
+      placeholder: true,
+    } satisfies ContentImage,
+  },
+  services: {
+    heading: "Experiences Designed Around Your Vision.",
+    intro: "From exhibitions and corporate events to weddings, entertainment and sport, explore what we do.",
+    ctaLabel: "View All Services",
+  },
+} as const;

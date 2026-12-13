@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { services } from "./services";
 import { servicesPage } from "./services-page";
+import { home } from "./home";
 
 /**
  * Placeholder inventory (X-3). Lists every record still marked `placeholder: true`.
@@ -9,6 +10,7 @@ import { servicesPage } from "./services-page";
 const inventory = [
   ...services.filter((s) => s.image.placeholder).map((s) => `image: ${s.image.src}`),
   ...(servicesPage.heroImage.placeholder ? [`image: ${servicesPage.heroImage.src}`] : []),
+  ...[home.hero.image, home.about.image].filter((i) => i.placeholder).map((i) => `image: ${i.src}`),
 ];
 
 describe("placeholder inventory", () => {
@@ -23,6 +25,8 @@ describe("placeholder inventory", () => {
       "image: /images/placeholder/services/fashion-shows.jpg",
       "image: /images/placeholder/services/sports-events.jpg",
       "image: /images/placeholder/services-hero.jpg",
+      "image: /images/placeholder/home-hero.jpg",
+      "image: /images/placeholder/home-about.jpg",
     ]);
   });
 });

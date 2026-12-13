@@ -1,15 +1,21 @@
-import { Container, Heading, Section } from "@/components/ui";
+import type { Metadata } from "next";
+import { AboutPreview } from "@/components/home/AboutPreview";
+import { HomeHero } from "@/components/home/HomeHero";
+import { ServicesPreview } from "@/components/home/ServicesPreview";
+import { home } from "@/content/home";
 
-// Temporary homepage hero so the header can be tested (2.1). Replaced by the real hero in 2.2.
-// Headline: approved direction (Sections 1 & 2, §2.3).
+export const metadata: Metadata = {
+  title: { absolute: home.metaTitle },
+  description: home.metaDescription,
+};
+
+// Homepage (2.2): hero → About preview → Services preview. 2.3 adds differentiators, trust and the final CTA.
 export default function Home() {
   return (
-    <Section tone="midnight" className="flex min-h-[70vh] items-center">
-      <Container>
-        <Heading level={1} size="hero" className="max-w-4xl">
-          Your Vision. Our Expertise. Experiences That Matter.
-        </Heading>
-      </Container>
-    </Section>
+    <>
+      <HomeHero />
+      <AboutPreview />
+      <ServicesPreview />
+    </>
   );
 }

@@ -13,21 +13,25 @@ type CardProps = {
   href?: string;
   linkLabel?: string;
   headingLevel?: 2 | 3;
+  /** 16:10 image below 640 px to shorten long card lists (homepage, Q-2.2-2). */
+  compactImageOnMobile?: boolean;
   className?: string;
 };
 
 /** Image-led card (12px radius, light border). One Tab stop when linked. */
-export function Card({ title, description, image, href, linkLabel, headingLevel = 3, className }: CardProps) {
+export function Card({ title, description, image, href, linkLabel, headingLevel = 3, compactImageOnMobile = false, className }: CardProps) {
   const Heading = `h${headingLevel}` as const;
   return (
     <article
       className={cx(
         "group relative flex h-full flex-col overflow-hidden rounded-card border border-midnight/10 bg-white",
         href && "transition-shadow duration-200 ease-brand hover:shadow-raised motion-reduce:transition-none",
+        // The focus ring wraps the whole card (the title link is the single, stretched Tab stop).
+        href && "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-solid has-[a:focus-visible]:outline-(--focus-ring-color)",
         className,
       )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-ivory">
+      <div className={cx("relative overflow-hidden bg-ivory", compactImageOnMobile ? "aspect-[16/10] sm:aspect-[4/3]" : "aspect-[4/3]")}>
         {image.placeholder && <PlaceholderBadge label="Sample image" />}
         <Image
           src={image.src}
@@ -41,7 +45,7 @@ export function Card({ title, description, image, href, linkLabel, headingLevel 
       <div className="flex flex-1 flex-col gap-2 p-6">
         <Heading className="font-heading text-h4 font-bold text-midnight">
           {href ? (
-            <Link href={href} className="after:absolute after:inset-0 after:content-['']">
+            <Link href={href} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
               {title}
             </Link>
           ) : (

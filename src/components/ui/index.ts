@@ -13,3 +13,4 @@ export { Select } from "./Select";
 export { Card } from "./Card";
 export { PlaceholderBadge } from "./PlaceholderBadge";
 export { Breadcrumbs } from "./Breadcrumbs";
+export { HeroMedia, HERO_OVERLAY_ALPHA, HERO_TEXT_COLORS } from "./HeroMedia";

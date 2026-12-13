@@ -26,7 +26,10 @@ describe("Service detail page (2.6)", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Corporate Events$/);
     expect(screen.getByRole("img", { name: "Audience seated at a conference session" })).toBeInTheDocument();
-    expect(screen.getByText("Creating Experiences That Drive Business Forward.")).toBeInTheDocument();
+    const intro = screen.getByText("Creating Experiences That Drive Business Forward.");
+    // Over a photo only the colours proven safe in contrast.test.ts are used (not slate-on-dark).
+    expect(intro.className).toContain("text-ivory");
+    expect(intro.className).not.toContain("slate-on-dark");
   });
 
   it("TC-2.6-04: breadcrumbs Home › Services › current", async () => {

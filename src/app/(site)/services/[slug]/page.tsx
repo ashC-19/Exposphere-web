@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CircleCheck } from "lucide-react";
-import { Breadcrumbs, Button, Card, Container, Heading, PlaceholderBadge, Section, Text } from "@/components/ui";
+import { Breadcrumbs, Button, Card, Container, Heading, HeroMedia, Section, Text } from "@/components/ui";
 import { serviceHref } from "@/content/navigation";
 import { detailServices, getService, hasDetailPage, relatedServices } from "@/content/services";
 
@@ -35,17 +34,15 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      {/* Hero: placeholder image under a Midnight Navy overlay (Q-2.6-5: card image reused at banner crop). */}
+      {/* Hero: placeholder image under the shared navy overlay (Q-2.6-5: card image reused at banner crop). */}
       <section data-surface="dark" className="relative isolate overflow-hidden bg-midnight text-white">
-        <Image src={service.image.src} alt={service.image.alt} fill preload sizes="100vw" className="-z-20 object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-midnight/80" />
-        {service.image.placeholder && <PlaceholderBadge label="Sample image" />}
+        <HeroMedia image={service.image} />
         <Container className="py-16 lg:py-24">
           <Breadcrumbs tone="dark" items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: service.name }]} />
           <Heading level={1} className="mt-6 max-w-3xl">
             {service.name}
           </Heading>
-          <Text size="lg" tone="muted" measure className="mt-4">
+          <Text size="lg" measure className="mt-4 text-ivory">
             {service.tagline}
           </Text>
         </Container>

@@ -1,2 +1,25 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+
+/* Homepage motion (2.2). Both stop under prefers-reduced-motion (global rule in tokens.css).
+   hero-in moves only: the text is never transparent, so it stays readable if animations are paused (hidden tabs, renderers). */
+@theme {
+  --animate-hero-in: hero-in 350ms var(--ease-brand) both;
+  --animate-scroll-hint: scroll-hint 2.4s var(--ease-brand) infinite;
+}
+
+@keyframes hero-in {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+@keyframes scroll-hint {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
