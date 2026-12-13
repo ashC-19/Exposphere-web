@@ -1,0 +1,28 @@
+import { Button, Container, Heading, Section, Text } from "@/components/ui";
+import { pageReady, type Readiness } from "@/content/navigation";
+
+/** Closing call to action on Midnight Navy. "Explore Our Work" returns in Phase 5 (C-4); until then Services (Q-2.3-6). */
+export function FinalCta({ heading, text, ready = pageReady }: { heading: string; text: string; ready?: Readiness }) {
+  return (
+    <Section tone="midnight">
+      <Container className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <Heading level={2}>{heading}</Heading>
+          <Text size="lg" tone="muted" measure className="mt-3">
+            {text}
+          </Text>
+        </div>
+        <div className="flex shrink-0 flex-col gap-4 sm:flex-row">
+          <Button href="/contact" arrow>
+            Discuss Your Event
+          </Button>
+          {ready.services && (
+            <Button href="/services" variant="secondary" tone="dark">
+              Explore Our Services
+            </Button>
+          )}
+        </div>
+      </Container>
+    </Section>
+  );
+}
