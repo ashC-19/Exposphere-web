@@ -43,6 +43,7 @@ describe("shared enquiry validation cases", () => {
 
   const backendCopy = join(process.cwd(), "../exposphere-backend/src/test/resources/enquiry/validation-cases.json");
   it.runIf(existsSync(backendCopy))("is identical to the backend copy", () => {
-    expect(readFileSync(backendCopy, "utf8")).toBe(readFileSync(join(process.cwd(), "src/lib/enquiry/validation-cases.json"), "utf8"));
+    const read = (path: string) => readFileSync(path, "utf8").replace(/\r\n/g, "\n"); // line endings may differ per checkout
+    expect(read(backendCopy)).toBe(read(join(process.cwd(), "src/lib/enquiry/validation-cases.json")));
   });
 });
