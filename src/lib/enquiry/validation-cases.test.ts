@@ -1,0 +1,48 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { errorMessages } from "@/content/enquiry";
+import { services } from "@/content/services";
+import cases from "./validation-cases.json";
+import type { EnquiryValues, FieldName } from "./types";
+import { emptyValues, toDraft, validateEnquiry } from "./validation";
+
+// Phase 3 (R-7): one file of validation cases, run by the web and the backend.
+describe("shared enquiry validation cases", () => {
+  it.each(cases.cases.map((c) => [c.name, c] as const))("%s", (_name, c) => {
+    const values = { ...emptyValues, ...c.input } as EnquiryValues;
+    const errors = validateEnquiry(values, cases.today);
+    const expected = Object.fromEntries(
+      Object.entries(c.errors ?? {}).map(([field, key]) => [field, cases.messages[key as keyof typeof cases.messages]]),
+    );
+    expect(errors).toEqual(expected);
+    expect(Object.keys(errors).length === 0).toBe(c.valid);
+  });
+
+  it("drops an unknown service from what is sent", () => {
+    const c = cases.cases.find((x) => x.name.startsWith("unknown service"))!;
+    expect(toDraft({ ...emptyValues, ...c.input } as EnquiryValues)).not.toHaveProperty("service");
+  });
+
+  it("uses the same messages as the form", () => {
+    expect(cases.messages).toEqual(errorMessages);
+  });
+
+  it("lists the same services as the site", () => {
+    expect(cases.serviceSlugs).toEqual(services.map((s) => s.slug));
+  });
+
+  it("only uses known field names", () => {
+    const known = new Set<string>([...Object.keys(emptyValues)]);
+    for (const c of cases.cases) {
+      for (const field of [...Object.keys(c.input), ...Object.keys(c.errors ?? {})]) {
+        expect(known.has(field as FieldName | "enquiryType"), `${c.name}: ${field}`).toBe(true);
+      }
+    }
+  });
+
+  const backendCopy = join(process.cwd(), "../exposphere-backend/src/test/resources/enquiry/validation-cases.json");
+  it.runIf(existsSync(backendCopy))("is identical to the backend copy", () => {
+    expect(readFileSync(backendCopy, "utf8")).toBe(readFileSync(join(process.cwd(), "src/lib/enquiry/validation-cases.json"), "utf8"));
+  });
+});
