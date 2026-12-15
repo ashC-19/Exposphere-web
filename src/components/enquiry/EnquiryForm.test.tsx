@@ -146,7 +146,8 @@ describe("EnquiryForm conditional fields", () => {
     await user.type(screen.getByLabelText(/^Email/), "asha@company.com");
     await user.type(screen.getByLabelText(/How can we help\?/), "Please send details.");
     await user.click(send());
-    expect(submit).toHaveBeenCalledWith({ enquiryType: "general", fullName: "Asha Rao", email: "asha@company.com", message: "Please send details." });
+    // First argument is the draft (3.5 adds a second one: consent, key, honeypot, fill time)
+    expect(submit.mock.calls[0][0]).toEqual({ enquiryType: "general", fullName: "Asha Rao", email: "asha@company.com", message: "Please send details." });
   });
 });
 

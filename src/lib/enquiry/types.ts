@@ -1,4 +1,4 @@
-// Enquiry data shapes. Field names are aligned with the Phase 3 API (to be confirmed there).
+// Enquiry data shapes. Field names match the Phase 3 API (POST /api/v1/enquiries).
 export type EnquiryType = "event" | "proposal" | "existing-project" | "partnership" | "general";
 
 export type OptionalField =
@@ -26,8 +26,16 @@ export type EnquiryDraft = {
   message: string;
 } & Partial<Record<OptionalField, string>>;
 
-export type SubmitResult = { ok: true } | { ok: false; kind: "not-available" | "error" };
+/** Sent with every draft (3.5): consent, a key that makes retries safe, the honeypot and how long the form was open. */
+export type SubmitExtras = { consent: boolean; idempotencyKey: string; website: string; fillTimeMs: number };
 
-export type Submitter = (draft: EnquiryDraft) => Promise<SubmitResult>;
+export type SubmitResult =
+  | { ok: true; reference?: string; duplicate?: boolean }
+  | { ok: false; kind: "not-available" | "error" | "too-fast" }
+  | { ok: false; kind: "invalid"; fieldErrors: FieldErrors }
+  | { ok: false; kind: "rate-limited"; retryAfterSeconds: number };
 
-export type FieldErrors = Partial<Record<FieldName, string>>;
+export type Submitter = (draft: EnquiryDraft, extras: SubmitExtras) => Promise<SubmitResult>;
+
+/** Form errors: the fields plus the consent box (3.5). */
+export type FieldErrors = Partial<Record<FieldName | "consent", string>>;

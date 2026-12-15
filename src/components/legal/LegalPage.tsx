@@ -1,10 +1,13 @@
 import { notFound } from "next/navigation";
 import { Container, Heading, Section, Text } from "@/components/ui";
-import { LEGAL_PAGES_PUBLISHED, type LegalDoc } from "@/content/legal";
+import { type LegalDoc, legalPagesPublished } from "@/content/legal";
 
-/** Long-form legal text. Hidden in production until approved (Batch 16, B16-2); visible in development for review. */
+/**
+ * Long-form legal text. Hidden in production until published (Batch 16, B16-2; with online enquiries from 3.5);
+ * visible in development for review. A text still marked as a placeholder shows the draft notice.
+ */
 export function LegalPage({ doc }: { doc: LegalDoc }) {
-  if (!LEGAL_PAGES_PUBLISHED && process.env.NODE_ENV === "production") notFound();
+  if (!legalPagesPublished() && process.env.NODE_ENV === "production") notFound();
   return (
     <>
       <Section tone="ivory" className="py-14 lg:py-20">
@@ -15,7 +18,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
       </Section>
       <Container className="py-section">
         <div className="max-w-3xl">
-          {!LEGAL_PAGES_PUBLISHED && (
+          {doc.placeholder && (
             <p role="note" className="mb-10 rounded-card border-2 border-gold-dark bg-ivory p-5 text-small text-midnight">
               <strong>Draft – needs legal review.</strong> Not approved and not published. Items marked PLACEHOLDER need
               the client&apos;s input.

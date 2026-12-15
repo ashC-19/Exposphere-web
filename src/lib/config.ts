@@ -27,3 +27,11 @@ export function getApiBaseUrl(raw: string | undefined = process.env.NEXT_PUBLIC_
   }
   return value.replace(/\/+$/, "");
 }
+
+/**
+ * Online enquiries (3.5): NEXT_PUBLIC_ENQUIRIES_ENABLED=true sends the form to the API and publishes the legal pages.
+ * Off by default; switch on only together with the backend's ENQUIRIES_ENABLED and an approved Privacy Policy.
+ */
+export function isEnquiriesEnabled(raw: string | undefined = process.env.NEXT_PUBLIC_ENQUIRIES_ENABLED): boolean {
+  return raw?.trim().toLowerCase() === "true";
+}

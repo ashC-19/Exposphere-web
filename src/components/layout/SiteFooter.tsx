@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { legalPagesPublished } from "@/content/legal";
 import { buildNav, ctaFor, pageReady, serviceHref, type Readiness } from "@/content/navigation";
 import { detailServices } from "@/content/services";
 import { site } from "@/content/site";
@@ -18,7 +19,8 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 // min 24 × 24 px targets (WCAG 2.2 SC 2.5.8).
 const linkClass = "inline-flex min-h-6 min-w-6 items-center text-small text-white/90 underline-offset-4 hover:text-white hover:underline";
 
-export function SiteFooter({ ready = pageReady }: { ready?: Readiness }) {
+/** legalLinks: Privacy Policy and Terms of Use, shown once the legal pages are published (with online enquiries, 3.5). */
+export function SiteFooter({ ready = pageReady, legalLinks = legalPagesPublished() }: { ready?: Readiness; legalLinks?: boolean }) {
   const explore = buildNav(ready);
   const cta = ctaFor(ready);
   const year = new Date().getFullYear();
@@ -91,8 +93,22 @@ export function SiteFooter({ ready = pageReady }: { ready?: Readiness }) {
             </ul>
           </Group>
         </div>
-        <div className="mt-12 border-t border-white/15 pt-6">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-6 md:flex-row md:items-center md:justify-between">
           <p className="text-small text-slate-on-dark">{`© ${year} ${site.legalName}`}</p>
+          {legalLinks && (
+            <ul className="flex gap-6 text-small">
+              <li>
+                <Link href="/privacy" className={linkClass}>
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className={linkClass}>
+                  Terms of Use
+                </Link>
+              </li>
+            </ul>
+          )}
         </div>
       </div>
     </footer>

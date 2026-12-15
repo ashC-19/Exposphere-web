@@ -37,9 +37,10 @@ Copy-Item .env.example .env.local
 | Variable | Example | Required | Purpose |
 |---|---|---|---|
 | `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8080` | Yes | Backend base URL (no trailing slash, no `/api/v1`). Built into the browser bundle: never put secrets in `NEXT_PUBLIC_` variables. |
+| `NEXT_PUBLIC_ENQUIRIES_ENABLED` | `false` | No | `true` sends the contact form to the backend (`POST /api/v1/enquiries`, which needs `ENQUIRIES_ENABLED=true` there), shows the consent box, keeps a draft for the tab, opens `/contact/thank-you` and publishes `/privacy` and `/terms`. A production build stops while the Privacy Policy is still a draft. |
 
 It is read only in [`src/lib/config.ts`](src/lib/config.ts); a missing or invalid value gives a clear error.
-API calls go through [`src/lib/api.ts`](src/lib/api.ts) (`apiGet`): it never throws for network or server problems and returns friendly messages, never backend details. The foundation page shows the live backend status (temporary, until the Phase 2 homepage).
+API calls go through [`src/lib/api.ts`](src/lib/api.ts) (`apiGet`, `apiPost`): it never throws for network or server problems and returns friendly messages, never backend details. The foundation page shows the live backend status (temporary, until the Phase 2 homepage).
 
 ## Scripts
 

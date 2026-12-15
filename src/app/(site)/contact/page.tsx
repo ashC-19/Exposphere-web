@@ -4,6 +4,7 @@ import { ContactClosing } from "@/components/contact/ContactClosing";
 import { ContactDetails } from "@/components/contact/ContactDetails";
 import { ContactEnquiry, ContactEnquiryFallback } from "@/components/enquiry/ContactEnquiry";
 import { Container, Heading, Section, Text } from "@/components/ui";
+import { assertEnquiryLaunchReady } from "@/content/legal";
 
 export const metadata: Metadata = {
   title: "Discuss Your Event",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 
 // Hero and intro: draft copy (content register, 2.7 results).
 export default function ContactPage() {
+  assertEnquiryLaunchReady(); // a production build never collects enquiries under a draft Privacy Policy
   return (
     <>
       <Section tone="ivory" className="py-14 lg:py-20">

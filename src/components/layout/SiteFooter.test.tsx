@@ -69,4 +69,13 @@ describe("SiteFooter", () => {
     expect(group("Get in Touch")).toBeInTheDocument();
     expect(within(group("Follow Us")).getAllByRole("link")).toHaveLength(5);
   });
+
+  it("TC-3.5-07: legal links appear only once the legal pages are published (with the enquiry switch)", () => {
+    const { unmount } = render(<SiteFooter ready={allReady} legalLinks={false} />);
+    expect(screen.queryByRole("link", { name: "Privacy Policy" })).toBeNull();
+    unmount();
+    render(<SiteFooter ready={allReady} legalLinks />);
+    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
+    expect(screen.getByRole("link", { name: "Terms of Use" })).toHaveAttribute("href", "/terms");
+  });
 });

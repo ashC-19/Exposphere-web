@@ -19,3 +19,15 @@ describe("getApiBaseUrl", () => {
     },
   );
 });
+
+describe("isEnquiriesEnabled (3.5)", () => {
+  it("is off unless exactly true", async () => {
+    const { isEnquiriesEnabled } = await import("./config");
+    expect(isEnquiriesEnabled(undefined)).toBe(false);
+    expect(isEnquiriesEnabled("")).toBe(false);
+    expect(isEnquiriesEnabled("false")).toBe(false);
+    expect(isEnquiriesEnabled("yes")).toBe(false);
+    expect(isEnquiriesEnabled("true")).toBe(true);
+    expect(isEnquiriesEnabled(" TRUE ")).toBe(true);
+  });
+});
