@@ -69,6 +69,14 @@ Optional runs (PowerShell: set the variable first, e.g. `$env:E2E_EDGE=1; npx pl
 - `E2E_PERF=1 npx playwright test e2e/perf.spec.ts --project=desktop` prints indicative LCP, CLS and blocking time
   for four pages, mobile (slowed CPU and network) and desktop. Not a Lighthouse replacement (Phase 6).
 
+### Phase 3 full flow (real backend and database)
+
+`npx playwright test -c playwright.fullflow.config.ts` starts the backend (`ENQUIRIES_ENABLED=true`, needs its `.env`)
+and the development server (`NEXT_PUBLIC_ENQUIRIES_ENABLED=true`), then sends fake enquiries ("E2E Test",
+example.com) to the **development database** `exposphere`: success after a too-fast retry, script/SQL-looking text,
+backend unreachable then retry, the rate limit, and cross-origin protection. Ports 3000 and 8080 must be free.
+References go to `test-results/fullflow-references.txt`. The default `npm run test:e2e` keeps the switch off.
+
 ## Site content and navigation
 
 - `src/content/site.ts`: company name, tagline, contact details, social links.

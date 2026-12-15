@@ -7,7 +7,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
-    exclude: ["e2e/**", "node_modules/**"],
+    exclude: ["e2e/**", "e2e-fullflow/**", "node_modules/**"],
     // Typing-simulation tests can pass 5 s on a busy machine (seen in 2.8); a slow run is not a failure.
     testTimeout: 15_000,
   },
