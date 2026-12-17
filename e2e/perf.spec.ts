@@ -1,9 +1,19 @@
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
-// TC-2.8-19 (indicative, Q-2.8-4): LCP, CLS and total blocking time measured in Chromium on the local production build.
-// Opt-in: E2E_PERF=1 npx playwright test e2e/perf.spec.ts --project=desktop. Real Lighthouse is a Phase 6 gate.
-const PAGES = ["/", "/services", "/services/corporate-events", "/contact"];
+// TC-2.8-19 / TC-5.7-05 (indicative, Q-2.8-4): LCP, CLS and total blocking time measured in Chromium on the local
+// production build. Opt-in: E2E_PERF=1 npx playwright test e2e/perf.spec.ts --project=desktop. Real Lighthouse is a
+// Phase 6 gate. With the E2E test content the Phase 5 pages (Our Work, a case study, Gallery) are measured too.
+const content: { projects: { slug: string }[] } | null = existsSync(".e2e-content.json")
+  ? JSON.parse(readFileSync(".e2e-content.json", "utf8"))
+  : null;
+const PAGES = [
+  "/",
+  "/services",
+  "/services/corporate-events",
+  "/contact",
+  ...(content ? ["/our-work", `/our-work/${content.projects[0].slug}`, "/gallery"] : []),
+];
 
 async function measure(page: Page) {
   return page.evaluate(
@@ -27,7 +37,7 @@ async function measure(page: Page) {
 
 test("TC-2.8-19: indicative performance, mobile (4× CPU, slow 4G) and desktop", async ({ page, browserName }, info) => {
   test.skip(!process.env.E2E_PERF || browserName !== "chromium", "Opt-in, Chromium only");
-  test.setTimeout(240_000);
+  test.setTimeout(480_000);
   const results: Record<string, unknown>[] = [];
   for (const profile of ["mobile", "desktop"] as const) {
     for (const route of PAGES) {

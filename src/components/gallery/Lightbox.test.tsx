@@ -124,4 +124,22 @@ describe("Lightbox (5.5)", () => {
     fireEvent.keyDown(viewer(), { key: "Tab", shiftKey: true });
     expect(next).toHaveFocus();
   });
+
+  // TC-5.7-03: admin-entered text is shown as text, never as markup
+  it("shows script-like captions, credits and project titles as plain text", () => {
+    const attack = '<img src=x onerror="window.__xss=1"><script>window.__xss=1</script>';
+    render(
+      <Lightbox
+        images={[{ id: "9", src: "http://api.test/media/9.jpg", width: 1600, height: 1000, alt: attack, caption: attack, credit: attack, project: { href: "/our-work/x", title: attack } }]}
+        index={0}
+        onNavigate={() => {}}
+        onClose={() => {}}
+      />,
+    );
+    const dialog = document.querySelector("dialog")!;
+    expect(dialog.querySelector("script")).toBeNull();
+    expect(dialog.querySelector('img[src="x"]')).toBeNull();
+    expect(dialog.textContent).toContain('<img src=x onerror="window.__xss=1">');
+    expect((window as unknown as { __xss?: number }).__xss).toBeUndefined();
+  });
 });
