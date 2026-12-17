@@ -7,6 +7,8 @@ import { PlaceholderBadge } from "./PlaceholderBadge";
 
 type CardProps = {
   title: string;
+  /** Small label above the title, e.g. a project's category (5.4). */
+  eyebrow?: string;
   description: string;
   image: ContentImage;
   /** When set, the title becomes the card's single link and the whole card is clickable. */
@@ -16,10 +18,12 @@ type CardProps = {
   /** 16:10 image below 640 px to shorten long card lists (homepage, Q-2.2-2). */
   compactImageOnMobile?: boolean;
   className?: string;
+  /** Load the image directly, without the image optimiser (signed preview images, 5.4). */
+  unoptimized?: boolean;
 };
 
 /** Image-led card (12px radius, light border). One Tab stop when linked. */
-export function Card({ title, description, image, href, linkLabel, headingLevel = 3, compactImageOnMobile = false, className }: CardProps) {
+export function Card({ title, eyebrow, description, image, href, linkLabel, headingLevel = 3, compactImageOnMobile = false, className, unoptimized }: CardProps) {
   const Heading = `h${headingLevel}` as const;
   return (
     <article
@@ -38,6 +42,7 @@ export function Card({ title, description, image, href, linkLabel, headingLevel 
           alt={image.alt}
           width={1600}
           height={1200}
+          unoptimized={unoptimized}
           sizes="(min-width: 1280px) 300px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="h-full w-full object-cover"
         />
@@ -52,6 +57,7 @@ export function Card({ title, description, image, href, linkLabel, headingLevel 
             title
           )}
         </Heading>
+        {eyebrow && <p className="order-first text-label font-semibold uppercase tracking-wide text-gold-dark">{eyebrow}</p>}
         <p className="text-small text-slate-on-light">{description}</p>
         {href && linkLabel && (
           <span aria-hidden="true" className="mt-auto inline-flex items-center gap-1.5 pt-3 text-small font-semibold text-gold-dark">

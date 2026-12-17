@@ -18,10 +18,21 @@ export const HERO_TEXT_COLORS = ["#FFFFFF", "#F5F1E9"] as const;
  * Full-bleed photo with a Midnight Navy overlay, placed behind a hero's content (parent must be `relative isolate`).
  * `fade`: from 1024 px the overlay lightens towards the right; it stays ≥ 0.8 across the left 55 %, where body text sits.
  */
-export function HeroMedia({ image, fade = false, topScrim = false }: { image: ContentImage; fade?: boolean; topScrim?: boolean }) {
+export function HeroMedia({
+  image,
+  fade = false,
+  topScrim = false,
+  unoptimized,
+}: {
+  image: ContentImage;
+  fade?: boolean;
+  topScrim?: boolean;
+  /** Load directly, without the image optimiser (signed preview images, 5.4). */
+  unoptimized?: boolean;
+}) {
   return (
     <>
-      <Image src={image.src} alt={image.alt} fill preload sizes="100vw" className="-z-20 object-cover" />
+      <Image src={image.src} alt={image.alt} fill preload unoptimized={unoptimized} sizes="100vw" className="-z-20 object-cover" />
       <div
         aria-hidden="true"
         className={

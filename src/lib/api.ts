@@ -30,6 +30,10 @@ type ApiOptions = {
   timeoutMs?: number;
   /** For tests. */
   fetchImpl?: typeof fetch;
+  /** GET only (Next.js data cache): refresh at most every N seconds (5.4). */
+  revalidate?: number;
+  /** GET only: never cache (previews). */
+  noStore?: boolean;
 };
 
 export const DEFAULT_TIMEOUT_MS = 8000;
@@ -62,6 +66,8 @@ export async function apiGet<T>(path: string, options: ApiOptions = {}): Promise
       method: "GET",
       headers: { Accept: "application/json" },
       signal: controller.signal,
+      ...(options.noStore ? { cache: "no-store" as const } : {}),
+      ...(options.revalidate !== undefined ? { next: { revalidate: options.revalidate } } : {}),
     });
   } catch {
     // Backend down, no connection, CORS refusal or timeout: the browser does not tell them apart reliably.

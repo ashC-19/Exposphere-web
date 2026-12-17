@@ -35,3 +35,13 @@ describe("Card", () => {
     expect(screen.queryByText("Sample image")).toBeNull();
   });
 });
+
+describe("Card eyebrow (5.4)", () => {
+  it("shows a small label above the title, after it in the reading order", () => {
+    render(<Card title="Sample summit" eyebrow="Corporate Events" description="d" image={{ src: "/x.jpg", alt: "x" }} href="/our-work/s" linkLabel="View Project" />);
+    const heading = screen.getByRole("heading", { name: "Sample summit" });
+    const label = screen.getByText("Corporate Events");
+    expect(heading.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(label.className).toContain("order-first");
+  });
+});

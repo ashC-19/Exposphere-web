@@ -61,13 +61,19 @@ Unit tests sit next to the code they test, named `*.test.tsx`. End-to-end tests 
 One-time setup after `npm ci`: download the test browser with `npx playwright install chromium`.
 
 `npm run test:e2e` builds the app, starts it on port 3000 (stop any dev server first) and runs `e2e/*.spec.ts` at
-desktop (1440), tablet (768) and mobile (375) widths. Accessibility is scanned with `@axe-core/playwright`
+desktop (1440), tablet (768) and mobile (375) widths. Since 5.4 the build reads Our Work from a backend: the E2E
+backend `E2E_API_BASE_URL` (default `http://localhost:8081`, as for the admin app; started with
+`CONTENT_SHOW_PLACEHOLDERS=true`). Before the build, `e2e/content-setup.mts` creates three published test projects
+and one draft there ("Web E2E …", plain-colour test images) with the fake ADMIN account from the admin app's git-ignored
+`.env.e2e.local`; the global teardown deletes them. Without that file the Our Work tests are skipped. Accessibility is scanned with `@axe-core/playwright`
 (WCAG 2.2 AA tags). Reports and traces of failed tests go to `test-results/` (git-ignored).
 
 Optional runs (PowerShell: set the variable first, e.g. `$env:E2E_EDGE=1; npx playwright test`):
 - `E2E_EDGE=1` also runs the suite in the installed Microsoft Edge (`edge-desktop`, `edge-mobile`); no download.
 - `E2E_PERF=1 npx playwright test e2e/perf.spec.ts --project=desktop` prints indicative LCP, CLS and blocking time
   for four pages, mobile (slowed CPU and network) and desktop. Not a Lighthouse replacement (Phase 6).
+- `E2E_SLOW=1 npx playwright test e2e/our-work-refresh.spec.ts --project=desktop` (about 6 minutes, on its own):
+  a project unpublished in the admin disappears from the website after the 5-minute refresh.
 
 ### Phase 3 full flow (real backend and database)
 
@@ -76,6 +82,20 @@ and the development server (`NEXT_PUBLIC_ENQUIRIES_ENABLED=true`), then sends fa
 example.com) to the **development database** `exposphere`: success after a too-fast retry, script/SQL-looking text,
 backend unreachable then retry, the rate limit, and cross-origin protection. Ports 3000 and 8080 must be free.
 References go to `test-results/fullflow-references.txt`. The default `npm run test:e2e` keeps the switch off.
+
+## Our Work (5.4)
+
+- `/our-work` and `/our-work/[slug]` are generated from the backend's public API (`src/lib/work.ts`) and refresh at
+  most every **5 minutes**. **`npm run build` needs the backend running** at `NEXT_PUBLIC_API_BASE_URL`; without it the
+  build stops with "The content API (…) could not be reached for the Our Work pages." If the backend fails later, the
+  last good pages keep being served.
+- Placeholder projects (the development seed) show a "Sample" badge in development and never appear in a production
+  build. Category filters appear from 9 published projects with at least 2 categories of 3 or more; pages of 12.
+- `/preview/our-work/[slug]?token=…` shows a draft for a signed 30-minute link from the admin ("Preview on the
+  website"), with a banner, never cached or indexed.
+- Project images come from the backend's `/media/` files through the Next.js image optimiser (AVIF / WebP). Only that
+  origin is allowed; for a backend on this computer (`localhost`) the optimiser may fetch from the local network
+  (`src/lib/image-config.ts`), never for a hosted backend.
 
 ## Site content and navigation
 

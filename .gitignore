@@ -50,3 +50,6 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /playwright/.cache/
+
+# Our Work E2E test content (5.4), written and deleted by e2e/content-setup.mts
+/.e2e-content.json
