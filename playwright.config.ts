@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 // E2E tests run against a production build (next build && next start) on port 3000.
 // The build reads Our Work from the E2E backend (E2E_API_BASE_URL, default 8081, as in the admin app). Before the
-// build, e2e/content-setup.mts creates three test projects and a draft there (needs the admin app's git-ignored
+// build, e2e/content-setup.mts creates three test projects, a draft and 28 gallery images there (needs the admin app's git-ignored
 // .env.e2e.local); the global teardown deletes them. Online enquiries stay off in this build.
 const api = process.env.E2E_API_BASE_URL ?? "http://localhost:8081";
 

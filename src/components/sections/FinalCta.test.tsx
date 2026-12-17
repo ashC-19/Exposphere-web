@@ -16,4 +16,10 @@ describe("FinalCta (TC-2.4-07, shared with 2.3)", () => {
     render(<FinalCta heading="Heading" text="Text" ready={{ ...allReady, services: false }} />);
     expect(screen.queryByRole("link", { name: /Explore Our Services/ })).toBeNull();
   });
+
+  it("takes another second button (Gallery: Explore Our Work, 5.5)", () => {
+    render(<FinalCta heading="Heading" text="Text" ready={allReady} secondary={{ href: "/our-work", label: "Explore Our Work" }} />);
+    expect(screen.getByRole("link", { name: /Explore Our Work/ })).toHaveAttribute("href", "/our-work");
+    expect(screen.queryByRole("link", { name: /Explore Our Services/ })).toBeNull();
+  });
 });

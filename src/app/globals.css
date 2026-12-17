@@ -6,6 +6,14 @@
 @theme {
   --animate-hero-in: hero-in 350ms var(--ease-brand) both;
   --animate-scroll-hint: scroll-hint 2.4s var(--ease-brand) infinite;
+  /* Lightbox image change (5.5); stops under prefers-reduced-motion like the others. */
+  --animate-image-in: image-in 250ms var(--ease-brand) both;
+}
+
+@keyframes image-in {
+  from {
+    opacity: 0.4;
+  }
 }
 
 @keyframes hero-in {

@@ -63,9 +63,9 @@ One-time setup after `npm ci`: download the test browser with `npx playwright in
 `npm run test:e2e` builds the app, starts it on port 3000 (stop any dev server first) and runs `e2e/*.spec.ts` at
 desktop (1440), tablet (768) and mobile (375) widths. Since 5.4 the build reads Our Work from a backend: the E2E
 backend `E2E_API_BASE_URL` (default `http://localhost:8081`, as for the admin app; started with
-`CONTENT_SHOW_PLACEHOLDERS=true`). Before the build, `e2e/content-setup.mts` creates three published test projects
-and one draft there ("Web E2E …", plain-colour test images) with the fake ADMIN account from the admin app's git-ignored
-`.env.e2e.local`; the global teardown deletes them. Without that file the Our Work tests are skipped. Accessibility is scanned with `@axe-core/playwright`
+`CONTENT_SHOW_PLACEHOLDERS=true`). Before the build, `e2e/content-setup.mts` creates three published test projects,
+one draft and 28 published gallery images there ("Web E2E …", plain-colour test images) with the fake ADMIN account from the admin app's git-ignored
+`.env.e2e.local`; the global teardown deletes them. Without that file the Our Work and Gallery tests are skipped. Accessibility is scanned with `@axe-core/playwright`
 (WCAG 2.2 AA tags). Reports and traces of failed tests go to `test-results/` (git-ignored).
 
 Optional runs (PowerShell: set the variable first, e.g. `$env:E2E_EDGE=1; npx playwright test`):
@@ -96,6 +96,18 @@ References go to `test-results/fullflow-references.txt`. The default `npm run te
 - Project images come from the backend's `/media/` files through the Next.js image optimiser (AVIF / WebP). Only that
   origin is allowed; for a backend on this computer (`localhost`) the optimiser may fetch from the local network
   (`src/lib/image-config.ts`), never for a hosted backend.
+
+## Gallery (5.5)
+
+- `/gallery` reads published images from the same API (`src/lib/gallery.ts`) with the same 5-minute refresh, fallback
+  and placeholder rules. It is a 404 until **12** images are published (Our Work: 3). Highlights (featured images) lead
+  the unfiltered page; filters follow the Our Work rule, counted on images; 24 images, then "Load more" (`?count=`, a
+  plain link without JavaScript).
+- The lightbox (`src/components/gallery/Lightbox.tsx`, native `<dialog>`) is shared with the case-study gallery:
+  previous / next by buttons, arrow keys and swipe, Escape / Close / a click beside the image, focus back on the
+  thumbnail, `?image=<id>` to share one image. No custom zoom; touch screens pinch-zoom.
+- Showreel: set `showreel` in `src/content/gallery.ts` to an approved YouTube video id from the official channel. The
+  player (`youtube-nocookie.com`) loads only after a click, captions on, no autoplay. `null` (now) hides the section.
 
 ## Site content and navigation
 

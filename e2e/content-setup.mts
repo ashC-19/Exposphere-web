@@ -1,6 +1,7 @@
 /**
- * Test content for the Our Work browser tests (5.4), on the E2E backend (E2E_API_BASE_URL, default 8081):
- * three published projects and one draft with a preview link, made with the fake ADMIN account from
+ * Test content for the Our Work and Gallery browser tests (5.4, 5.5), on the E2E backend (E2E_API_BASE_URL, default
+ * 8081): three published projects, one draft with a preview link and 28 published gallery images (2 highlights, mixed
+ * proportions and categories, one linked to a published test project, one to the draft), made with the fake ADMIN account from
  * ../exposphere-admin/.env.e2e.local (git-ignored). Images are generated plain-colour PNGs (no photos), titles start
  * with "Web E2E" and everything is deleted again by `remove` (also at the start of `setup`, after a failed run).
  *
@@ -16,9 +17,17 @@ const ADMIN_ORIGIN = "http://localhost:3001";
 const OUT = ".e2e-content.json";
 const PREFIX = "Web E2E";
 
+export type E2EGalleryImage = { id: number; alt: string; category: string | null; width: number; height: number };
 export type E2EContent = {
   projects: { slug: string; title: string; category: string }[];
   draft: { slug: string; title: string; previewPath: string };
+  gallery: {
+    /** In the order the page shows them: highlights first, then the grid. */
+    images: E2EGalleryImage[];
+    featured: number;
+    linked: { id: number; projectSlug: string; projectTitle: string; caption: string; credit: string };
+    draftLinkedId: number;
+  };
 };
 
 function readAccount(): { email: string; password: string } | null {
@@ -88,18 +97,58 @@ export function solidPng(width: number, height: number, [r, g, b]: [number, numb
 const run = Date.now().toString(36);
 const COLOURS: [number, number, number][] = [[16, 27, 45], [30, 52, 80], [197, 164, 109], [105, 115, 134], [245, 241, 233]];
 
-async function upload(api: APIRequestContext, headers: Record<string, string>, i: number, alt: string, height = 1000) {
+async function upload(
+  api: APIRequestContext,
+  headers: Record<string, string>,
+  i: number,
+  alt: string,
+  height = 1000,
+  { width = 1600, caption = null, credit = null }: { width?: number; caption?: string | null; credit?: string | null } = {},
+) {
   const asset = await ok<{ id: number; version: number }>(
     await api.post("/api/v1/admin/media", {
       headers,
-      multipart: { file: { name: `web-e2e-${run}-${i}.png`, mimeType: "image/png", buffer: solidPng(1600, height, COLOURS[i % COLOURS.length]) } },
+      multipart: { file: { name: `web-e2e-${run}-${i}.png`, mimeType: "image/png", buffer: solidPng(width, height, COLOURS[i % COLOURS.length]) } },
     }),
     "upload",
   );
   return ok<{ id: number }>(
-    await api.patch(`/api/v1/admin/media/${asset.id}`, { headers, data: { altText: alt, caption: null, credit: null, stock: false, version: asset.version } }),
+    await api.patch(`/api/v1/admin/media/${asset.id}`, { headers, data: { altText: alt, caption, credit, stock: false, version: asset.version } }),
     "alt text",
   );
+}
+
+const PERMISSION = { givenBy: "Sample Client Co. (test)", date: "2026-12-01", method: "EMAIL", note: "", documentRef: "" };
+const GALLERY_COUNT = 28;
+const HEIGHTS = [700, 900, 1200, 1500, 1800];
+
+/** 28 published images: 0–1 highlights; 2 linked to a published project (caption, credit); 3 linked to the draft. */
+async function createGallery(api: APIRequestContext, headers: Record<string, string>, alpha: Project, draft: Project) {
+  const images: E2EGalleryImage[] = [];
+  let linked: E2EContent["gallery"]["linked"] | null = null;
+  let draftLinkedId = 0;
+  for (let i = 0; i < GALLERY_COUNT; i++) {
+    const height = HEIGHTS[i % HEIGHTS.length];
+    const alt = `Gallery test image ${i + 1}: a plain colour panel`;
+    const caption = i === 2 ? "A gallery test caption" : null;
+    const credit = i === 2 ? "Test Photographer" : null;
+    const asset = await upload(api, headers, 10 + i, alt, height, { width: 1200, caption, credit });
+    const category = i % 7 === 6 ? null : i % 2 === 0 ? "corporate-events" : "luxury-weddings";
+    let item = await ok<{ id: number; version: number }>(
+      await api.post("/api/v1/admin/gallery", {
+        headers,
+        data: { assetId: asset.id, category, projectId: i === 2 ? alpha.id : i === 3 ? draft.id : null, featured: i < 2, permission: PERMISSION },
+      }),
+      `gallery ${i}`,
+    );
+    for (const action of ["SUBMIT", "APPROVE", "PUBLISH"]) {
+      item = await ok(await api.post(`/api/v1/admin/gallery/${item.id}/actions`, { headers, data: { action, version: item.version } }), `gallery ${action}`);
+    }
+    images.push({ id: item.id, alt, category, width: 1200, height });
+    if (i === 2) linked = { id: item.id, projectSlug: alpha.slug, projectTitle: alpha.title, caption: caption!, credit: credit! };
+    if (i === 3) draftLinkedId = item.id;
+  }
+  return { images, featured: 2, linked: linked!, draftLinkedId };
 }
 
 type Project = { id: number; slug: string; title: string; category: string; version: number; status: string };
@@ -148,7 +197,7 @@ export async function setup(): Promise<E2EContent | null> {
           services: i === 0 ? ["brand-activations"] : [],
           images: i === 0 ? [{ assetId: cover[3].id, caption: "A test caption" }, { assetId: extra.id, caption: "" }] : [],
           relatedProjectIds: i === 0 ? [] : [created[0].id],
-          permission: { givenBy: "Sample Client Co. (test)", date: "2026-12-01", method: "EMAIL", note: "", documentRef: "" },
+          permission: PERMISSION,
         },
       }),
       `create ${spec.key}`,
@@ -176,14 +225,16 @@ export async function setup(): Promise<E2EContent | null> {
     "create draft",
   );
   const link = await ok<{ path: string }>(await api.post(`/api/v1/admin/projects/${draft.id}/preview-link`, { headers }), "preview link");
+  const gallery = await createGallery(api, headers, created[0], draft);
   await api.dispose();
 
   const content: E2EContent = {
     projects: created.map((p) => ({ slug: p.slug, title: p.title, category: p.category })),
     draft: { slug: draft.slug, title: draft.title, previewPath: link.path },
+    gallery,
   };
   writeFileSync(OUT, JSON.stringify(content, null, 2));
-  console.log(`E2E content: ${created.length} published test projects and 1 draft created.`);
+  console.log(`E2E content: ${created.length} published test projects, 1 draft and ${gallery.images.length} gallery images created.`);
   return content;
 }
 
@@ -192,19 +243,28 @@ export async function remove(): Promise<void> {
   const s = await session();
   if (!s) return;
   const { api, headers } = s;
+  const testMedia: number[] = [];
+  for (let page = 0; page < 10; page++) {
+    const media = (await (await api.get(`/api/v1/admin/media?page=${page}&size=100`)).json()).respBody as { id: number; originalName: string | null }[];
+    testMedia.push(...media.filter((m) => /^web-e2e-[a-z0-9]+-\d+\.png$/.test(m.originalName ?? "")).map((m) => m.id));
+    if (media.length < 100) break;
+  }
+  // Gallery items first (they point at test projects and media).
+  for (let page = 0; page < 10; page++) {
+    const items = (await (await api.get(`/api/v1/admin/gallery?page=${page}&size=100`)).json()).respBody as { id: number; asset: { id: number } | null; live: boolean; version: number }[];
+    for (const g of items.filter((g) => g.asset && testMedia.includes(g.asset.id))) {
+      if (g.live) await api.post(`/api/v1/admin/gallery/${g.id}/actions`, { headers, data: { action: "UNPUBLISH", version: g.version } });
+      await api.delete(`/api/v1/admin/gallery/${g.id}`, { headers });
+    }
+    if (items.length < 100) break;
+  }
   const projects = (await (await api.get("/api/v1/admin/projects?size=100")).json()).respBody as { id: number; title: string }[];
   for (const p of projects.filter((p) => p.title.startsWith(PREFIX))) {
     const detail = await ok<Project & { live: boolean }>(await api.get(`/api/v1/admin/projects/${p.id}`), "read");
     if (detail.live) await api.post(`/api/v1/admin/projects/${p.id}/actions`, { headers, data: { action: "UNPUBLISH", version: detail.version } });
     await api.delete(`/api/v1/admin/projects/${p.id}`, { headers });
   }
-  for (let page = 0; page < 10; page++) {
-    const media = (await (await api.get(`/api/v1/admin/media?page=${page}&size=100`)).json()).respBody as { id: number; originalName: string | null }[];
-    for (const m of media.filter((m) => /^web-e2e-[a-z0-9]+-\d\.png$/.test(m.originalName ?? ""))) {
-      await api.delete(`/api/v1/admin/media/${m.id}`, { headers });
-    }
-    if (media.length < 100) break;
-  }
+  for (const id of testMedia) await api.delete(`/api/v1/admin/media/${id}`, { headers });
   await api.dispose();
 }
 

@@ -1,4 +1,5 @@
-import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { act, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", "http://api.test");
@@ -84,6 +85,19 @@ describe("Case-study page (5.4)", () => {
     const gallery = screen.getByRole("region", { name: "Project gallery" });
     expect(within(gallery).getAllByRole("img").map((i) => i.getAttribute("alt"))).toEqual(["Stage from the back of the hall", "Speaker at a lectern"]);
     expect(within(gallery).getByText("Main stage")).toBeInTheDocument();
+  });
+
+  // 5.5: the case-study gallery shares the lightbox
+  it("opens a gallery image in the lightbox and returns focus to it", async () => {
+    loadProject.mockResolvedValue(detail());
+    await show();
+    const gallery = screen.getByRole("region", { name: "Project gallery" });
+    const second = within(gallery).getByRole("button", { name: "Speaker at a lectern" });
+    await userEvent.click(second);
+    expect(screen.getByText("2 of 2")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    await act(async () => new Promise((r) => requestAnimationFrame(() => r())));
+    expect(second).toHaveFocus();
   });
 
   // TC-5.4-04

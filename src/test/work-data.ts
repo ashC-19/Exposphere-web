@@ -29,3 +29,15 @@ export const detail = (extra: Partial<ProjectDetail> = {}): ProjectDetail => ({
   previous: { slug: "garden", title: "Sample Garden Wedding" },
   ...extra,
 });
+
+import type { GalleryImage } from "@/lib/gallery";
+
+/** Gallery test data (5.5): natural proportions vary with the id. */
+export const galleryImage = (id: number, extra: Partial<GalleryImage> = {}): GalleryImage => ({
+  id,
+  image: { url: `/media/g${id}.jpg`, width: 1600, height: 900 + (id % 4) * 300, alt: `Gallery image ${id}` },
+  category: "corporate-events",
+  featured: false,
+  placeholder: false,
+  ...extra,
+});
