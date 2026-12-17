@@ -37,6 +37,10 @@ type EnquiryFormProps = {
   onSuccess?: (result: { reference: string; duplicate: boolean }) => void;
   /** Service slug from ?service=; ignored unless it is one of the 8 services. */
   initialService?: string | null;
+  /** Project slug from ?project= (5.6); ignored unless it is one of `projects`. */
+  initialProject?: string | null;
+  /** The case studies the site shows (empty while Our Work is not live). */
+  projects?: { slug: string; title: string }[];
   /** Local date (YYYY-MM-DD) for date checks; defaults to the visitor's today. */
   today?: string;
 };
@@ -58,9 +62,23 @@ const textFields: { field: FieldName; type?: "text" | "email" | "tel" | "date"; 
 const serviceOptions = services.map((s) => ({ value: s.slug, label: s.name }));
 const count = (n: number) => n.toLocaleString("en-US");
 
-export function EnquiryForm({ submit, initialService, today, requireConsent = false, saveDraft = false, onSuccess }: EnquiryFormProps) {
+export function EnquiryForm({
+  submit,
+  initialService,
+  initialProject,
+  projects = [],
+  today,
+  requireConsent = false,
+  saveDraft = false,
+  onSuccess,
+}: EnquiryFormProps) {
   const contextService = isServiceSlug(initialService) ? initialService : null;
-  const [values, setValues] = useState<EnquiryValues>(() => ({ ...emptyValues, service: contextService ?? "" }));
+  const contextProject = projects.find((p) => p.slug === initialProject) ?? null;
+  const [values, setValues] = useState<EnquiryValues>(() => ({
+    ...emptyValues,
+    service: contextService ?? "",
+    contextProject: contextProject?.slug ?? "",
+  }));
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [noteDismissed, setNoteDismissed] = useState(false);
@@ -90,7 +108,9 @@ export function EnquiryForm({ submit, initialService, today, requireConsent = fa
       idempotencyKey.current = draft.idempotencyKey;
       // Restoring from sessionStorage must wait until after hydration (the server has no draft), so it happens here once.
       /* eslint-disable react-hooks/set-state-in-effect */
-      setValues(contextService ? { ...draft.values, service: contextService } : draft.values);
+      // The address decides the project (5.6): a draft never brings back a project the visitor did not come from.
+      const restored = { ...emptyValues, ...draft.values, contextProject: contextProject?.slug ?? "" };
+      setValues(contextService ? { ...restored, service: contextService } : restored);
       setConsent(draft.consent);
     } else {
       startedAt.current = Date.now();
@@ -120,6 +140,7 @@ export function EnquiryForm({ submit, initialService, today, requireConsent = fa
   ];
   const typeInfo = enquiryTypes.find((t) => t.value === values.enquiryType)!;
   const showNote = !!contextService && !noteDismissed && values.service === contextService;
+  const showProject = !!contextProject && values.contextProject === contextProject.slug;
 
   // After a failed submit, fields shown as invalid are re-checked live (on change and blur).
   const recheck = (field: FieldName, next: EnquiryValues) => {
@@ -221,6 +242,22 @@ export function EnquiryForm({ submit, initialService, today, requireConsent = fa
         options={enquiryTypes.map(({ value, label }) => ({ value, label }))}
         onChange={(v) => setValues({ ...values, enquiryType: v as EnquiryType })}
       />
+
+      {showProject && (
+        <div className="flex items-center justify-between gap-3 rounded-control bg-ivory px-4 py-2 text-small">
+          <p>
+            About: <strong>{contextProject.title}</strong>
+          </p>
+          <button
+            type="button"
+            aria-label={`Remove project: ${contextProject.title}`}
+            onClick={() => setValues({ ...values, contextProject: "" })}
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-control"
+          >
+            <X aria-hidden="true" size={18} strokeWidth={1.75} />
+          </button>
+        </div>
+      )}
 
       {showNote && (
         <div className="flex items-center justify-between gap-3 rounded-control bg-ivory px-4 py-2 text-small">

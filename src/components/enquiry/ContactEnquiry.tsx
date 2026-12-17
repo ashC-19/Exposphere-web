@@ -24,10 +24,10 @@ function useEnquiryProps() {
   };
 }
 
-/** Reads ?service= for preselection. */
-export function ContactEnquiry() {
+/** Reads ?service= for preselection and ?project= for the case study the visitor came from (5.6). */
+export function ContactEnquiry({ projects = [] }: { projects?: { slug: string; title: string }[] }) {
   const params = useSearchParams();
-  return <EnquiryForm {...useEnquiryProps()} initialService={params.get("service")} />;
+  return <EnquiryForm {...useEnquiryProps()} initialService={params.get("service")} initialProject={params.get("project")} projects={projects} />;
 }
 
 /** Rendered before the URL is read (static prerender): the same form without preselection. */

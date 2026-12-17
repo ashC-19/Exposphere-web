@@ -107,7 +107,8 @@ export default async function OurWorkPage({ searchParams }: Props) {
         </Container>
       </Section>
 
-      <FinalCta heading={ourWork.closing.heading} text={ourWork.closing.text} />
+      {/* Never a link to this page itself: Services, whatever the readiness says. */}
+      <FinalCta heading={ourWork.closing.heading} text={ourWork.closing.text} secondary={{ href: "/services", label: "Explore Our Services" }} />
     </>
   );
 }

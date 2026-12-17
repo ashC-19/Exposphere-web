@@ -5,6 +5,9 @@ import { CircleCheck } from "lucide-react";
 import { Breadcrumbs, Button, Card, Container, Heading, HeroMedia, Section, Text } from "@/components/ui";
 import { serviceHref } from "@/content/navigation";
 import { detailServices, getService, hasDetailPage, relatedServices } from "@/content/services";
+import { ProjectGrid } from "@/components/work/ProjectGrid";
+import { siteReadiness } from "@/lib/readiness";
+import { loadServiceProjects } from "@/lib/work";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,6 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const service = await load(params);
   const related = relatedServices(service);
+  // Relevant projects (5.6): only while Our Work is live, so the cards never lead to a 404.
+  const projects = (await siteReadiness()).ourWork ? await loadServiceProjects(service.slug) : [];
   const contactHref = `/contact?service=${service.slug}`;
 
   return (
@@ -78,6 +83,24 @@ export default async function ServicePage({ params }: Props) {
           )}
         </Container>
       </Section>
+
+      {projects.length > 0 && (
+        <Section aria-labelledby="relevant-projects">
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <Heading level={2} size="h3" id="relevant-projects">
+                Relevant projects
+              </Heading>
+              <Link href="/our-work" className="inline-flex min-h-6 items-center text-small font-semibold text-gold-dark underline underline-offset-4">
+                All projects
+              </Link>
+            </div>
+            <div className="mt-8">
+              <ProjectGrid projects={projects} label="Relevant projects" headingLevel={3} />
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {related.length > 0 && (
         <Section tone="ivory" aria-labelledby="related">

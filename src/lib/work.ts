@@ -1,6 +1,6 @@
 import { services } from "@/content/services";
 import { apiGet, type ApiResult } from "./api";
-import { getApiBaseUrl } from "./config";
+import { countSetting, getApiBaseUrl } from "./config";
 import { publishable } from "./placeholders";
 
 /**
@@ -10,7 +10,7 @@ import { publishable } from "./placeholders";
  */
 
 export const REVALIDATE_SECONDS = 300;
-/** Q-5.0-3: Our Work goes live (pages and links) with this many published projects; until then its pages are 404. */
+/** Q-5.0-3: default threshold (setting OUR_WORK_MIN_PROJECTS): Our Work goes live (pages and links) with this many published projects; until then its pages are 404. */
 export const OUR_WORK_MIN_PROJECTS = 3;
 export const PAGE_SIZE = 12;
 /** Q-5.4-1: filters from this many published projects… */
@@ -61,6 +61,19 @@ export class ContentUnavailableError extends Error {
   constructor(baseUrl: string, pages = "the Our Work pages") {
     super(`The content API (${baseUrl}) could not be reached for ${pages}.`);
     this.name = "ContentUnavailableError";
+  }
+}
+
+/**
+ * For pages that only add content from the API (navigation, homepage, contact, 5.6): an unreachable backend with no
+ * last good copy means "nothing to show", never a broken page. The Our Work and Gallery pages themselves still fail.
+ */
+export async function whenAvailable<T>(load: Promise<T[]>): Promise<T[]> {
+  try {
+    return await load;
+  } catch (error) {
+    if (error instanceof ContentUnavailableError) return [];
+    throw error;
   }
 }
 
@@ -231,4 +244,38 @@ export function neighbours(projects: readonly ProjectCard[], slug: string): { pr
   return { previous: link(projects[i - 1]), next: link(projects[i + 1]) };
 }
 
-export const ourWorkLive = (projects: readonly ProjectCard[]) => projects.length >= OUR_WORK_MIN_PROJECTS;
+/** OUR_WORK_MIN_PROJECTS (server setting), default 3. */
+export const ourWorkMinProjects = (raw: string | undefined = process.env.OUR_WORK_MIN_PROJECTS) =>
+  countSetting("OUR_WORK_MIN_PROJECTS", raw, OUR_WORK_MIN_PROJECTS);
+
+export const ourWorkLive = (projects: readonly ProjectCard[]) => projects.length >= ourWorkMinProjects();
+
+/**
+ * A service page's relevant projects (5.6): published projects whose category is the service or that list it, in the
+ * manual order, at most 3. Optional content: if the backend fails, the last good list or nothing (never an error).
+ */
+export async function loadServiceProjects(service: string, options: LoadOptions = {}): Promise<ProjectCard[]> {
+  const baseUrl = options.baseUrl ?? getApiBaseUrl();
+  const key = `service:${baseUrl}:${service}`;
+  const result = await apiGet<ProjectCard>(`/projects?service=${encodeURIComponent(service)}&page=0&size=12`, {
+    baseUrl,
+    fetchImpl: options.fetchImpl,
+    revalidate: REVALIDATE_SECONDS,
+  });
+  if (result.ok) lastGood.set(key, result.data);
+  const list = result.ok ? result.data : ((lastGood.get(key) as ProjectCard[] | undefined) ?? []);
+  return publishable(list, options.env).slice(0, 3);
+}
+
+/**
+ * Homepage Featured Work (spec 2.6, 5.6): the first featured project leads; up to four others follow, other featured
+ * projects first, then the manual order. None while Our Work is not live or no project is featured.
+ */
+export function featuredWork(projects: readonly ProjectCard[]): { lead: ProjectCard; supporting: ProjectCard[] } | null {
+  if (!ourWorkLive(projects)) return null;
+  const shown = projects.filter((p) => p.cover);
+  const lead = shown.find((p) => p.featured);
+  if (!lead) return null;
+  const others = shown.filter((p) => p !== lead);
+  return { lead, supporting: [...others.filter((p) => p.featured), ...others.filter((p) => !p.featured)].slice(0, 4) };
+}

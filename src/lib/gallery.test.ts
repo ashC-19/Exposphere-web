@@ -3,6 +3,7 @@ import { forgetLastGood } from "./work";
 import {
   galleryFilters,
   galleryLive,
+  galleryMinImages,
   GALLERY_MIN_IMAGES,
   GALLERY_STEP,
   loadGallery,
@@ -53,6 +54,15 @@ describe("Gallery content (5.5)", () => {
     expect(GALLERY_MIN_IMAGES).toBe(12);
     expect(galleryLive(Array.from({ length: 11 }, (_, i) => item(i)))).toBe(false);
     expect(galleryLive(Array.from({ length: 12 }, (_, i) => item(i)))).toBe(true);
+  });
+
+  it("takes the threshold from GALLERY_MIN_IMAGES (a setting, Q-5.0-3)", () => {
+    expect(galleryMinImages(undefined)).toBe(12);
+    expect(galleryMinImages("20")).toBe(20);
+    vi.stubEnv("GALLERY_MIN_IMAGES", "1");
+    expect(galleryLive([item(1)])).toBe(true);
+    vi.unstubAllEnvs();
+    expect(() => galleryMinImages("many")).toThrow("GALLERY_MIN_IMAGES must be a whole number of 1 or more");
   });
 
   // TC-5.5-06 (Q-5.4-1 counted on images)

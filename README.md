@@ -38,8 +38,10 @@ Copy-Item .env.example .env.local
 |---|---|---|---|
 | `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8080` | Yes | Backend base URL (no trailing slash, no `/api/v1`). Built into the browser bundle: never put secrets in `NEXT_PUBLIC_` variables. |
 | `NEXT_PUBLIC_ENQUIRIES_ENABLED` | `false` | No | `true` sends the contact form to the backend (`POST /api/v1/enquiries`, which needs `ENQUIRIES_ENABLED=true` there), shows the consent box, keeps a draft for the tab, opens `/contact/thank-you` and publishes `/privacy` and `/terms`. A production build stops while the Privacy Policy is still a draft. |
+| `OUR_WORK_MIN_PROJECTS` | `3` | No | Published projects needed before Our Work goes live (page, navigation, CTAs, homepage Featured Work). Default 3 (Q-5.0-3). Server-side only. |
+| `GALLERY_MIN_IMAGES` | `12` | No | Published images needed before the Gallery goes live. Default 12. Server-side only. |
 
-It is read only in [`src/lib/config.ts`](src/lib/config.ts); a missing or invalid value gives a clear error.
+They are read only in [`src/lib/config.ts`](src/lib/config.ts) (thresholds via `src/lib/work.ts` / `gallery.ts`); a missing or invalid value gives a clear error.
 API calls go through [`src/lib/api.ts`](src/lib/api.ts) (`apiGet`, `apiPost`): it never throws for network or server problems and returns friendly messages, never backend details. The foundation page shows the live backend status (temporary, until the Phase 2 homepage).
 
 ## Scripts
@@ -109,12 +111,27 @@ References go to `test-results/fullflow-references.txt`. The default `npm run te
 - Showreel: set `showreel` in `src/content/gallery.ts` to an approved YouTube video id from the official channel. The
   player (`youtube-nocookie.com`) loads only after a click, captions on, no autoplay. `null` (now) hides the section.
 
+## Connected journeys (5.6)
+
+- Navigation follows the published content: `siteReadiness()` (`src/lib/readiness.ts`) adds `ourWork` / `gallery` to
+  the `pageReady` flags from the thresholds above. The site layout, the 404 page and the pages with CTAs read it, so
+  Our Work and Gallery links (header, mobile menu, footer), "Explore Our Work" (homepage hero, closing CTAs) and
+  "View Our Work" (contact page) appear only while the destination is live (within the 5-minute refresh).
+- Homepage Featured Work: one featured project (16:9) and up to four more (4:3), other featured projects first, then
+  the manual order; shown only while Our Work is live and a project is featured.
+- Service pages list up to 3 relevant published projects (the project's category or its listed services); case
+  studies always link their category's service first.
+- Discuss Your Event on a case study opens `/contact?service=…&project=<slug>`: the form shows "About: <project>"
+  (removable) and sends the slug as `contextProject`; the backend keeps it only for a published project, and staff
+  see "Came from" on the enquiry.
+- No FAQ page: built only once genuine FAQ content is supplied (Q-5.6-2).
+
 ## Site content and navigation
 
 - `src/content/site.ts`: company name, tagline, contact details, social links.
 - `src/content/services.ts`: the service catalogue (names, slugs, order).
-- `src/content/navigation.ts`: `pageReady` flags. Header, footer and CTAs only link to pages whose flag is `true`;
-  flip the flag in the batch that ships the page. `HOME_HEADER_TRANSPARENT` turns on the transparent homepage
+- `src/content/navigation.ts`: `pageReady` flags for the fixed pages. Header, footer and CTAs only link to pages whose
+  flag is `true`; Our Work and Gallery come from the published content (see above). `HOME_HEADER_TRANSPARENT` turns on the transparent homepage
   header once a dark-background logo exists.
 - The public shell (skip link, header, footer) is `src/app/(site)/layout.tsx`; the dev-only `/design-system` page
   sits outside it.

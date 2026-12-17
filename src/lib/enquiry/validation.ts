@@ -31,11 +31,14 @@ export const emptyValues: EnquiryValues = {
   projectReference: "",
   partnershipType: "",
   message: "",
+  contextProject: "",
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_CHARS = /^[0-9 +\-()]+$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+/** Project slug rule, as in the backend (Flyway V5 / V7). */
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const serviceSlugs = new Set(services.map((s) => s.slug));
 
 export const isServiceSlug = (slug: string | null | undefined): slug is string => !!slug && serviceSlugs.has(slug);
@@ -93,6 +96,8 @@ export function toDraft(values: EnquiryValues): EnquiryDraft {
     if (field === "service" && !isServiceSlug(v)) continue;
     draft[field as OptionalField] = v;
   }
+  const project = values.contextProject.trim();
+  if (project.length <= 120 && SLUG.test(project)) draft.contextProject = project;
   // Keep the key order type → name → email → optional fields → message.
   const { message, ...rest } = draft;
   return { ...rest, message };

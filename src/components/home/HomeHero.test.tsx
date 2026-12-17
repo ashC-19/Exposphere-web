@@ -10,13 +10,20 @@ describe("HomeHero (2.2)", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Creating Experiences That Move Businesses & People$/);
     expect(screen.getByText(/designed to create measurable impact\.$/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Discuss Your Event/ })).toHaveAttribute("href", "/contact");
-    expect(screen.getByRole("link", { name: /Explore Our Services/ })).toHaveAttribute("href", "/services");
-    expect(screen.queryByRole("link", { name: /Our Work/ })).toBeNull();
   });
 
-  it("hides the secondary CTA while Services is not ready", () => {
-    render(<HomeHero ready={{ ...allReady, services: false }} />);
+  // TC-5.6-02: Explore Our Work restored once Our Work is live; Explore Our Services before (Q-2.2-1)
+  it("offers Explore Our Work when Our Work is live, Explore Our Services before, nothing without either", () => {
+    const { unmount } = render(<HomeHero ready={allReady} />);
+    expect(screen.getByRole("link", { name: /Explore Our Work/ })).toHaveAttribute("href", "/our-work");
     expect(screen.queryByRole("link", { name: /Explore Our Services/ })).toBeNull();
+    unmount();
+    const second = render(<HomeHero ready={{ ...allReady, ourWork: false }} />);
+    expect(screen.getByRole("link", { name: /Explore Our Services/ })).toHaveAttribute("href", "/services");
+    expect(screen.queryByRole("link", { name: /Our Work/ })).toBeNull();
+    second.unmount();
+    render(<HomeHero ready={{ ...allReady, ourWork: false, services: false }} />);
+    expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 
   it("TC-2.2-03/07: generic image alt; the scroll indicator is decorative", () => {

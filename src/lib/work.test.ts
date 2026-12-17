@@ -8,7 +8,10 @@ import {
   loadProjects,
   mediaUrl,
   neighbours,
+  featuredWork,
+  loadServiceProjects,
   ourWorkLive,
+  ourWorkMinProjects,
   OUR_WORK_MIN_PROJECTS,
   paginate,
   REVALIDATE_SECONDS,
@@ -159,5 +162,42 @@ describe("Our Work content (5.4)", () => {
     expect(OUR_WORK_MIN_PROJECTS).toBe(3);
     expect(ourWorkLive([card("a"), card("b")])).toBe(false);
     expect(ourWorkLive([card("a"), card("b"), card("c")])).toBe(true);
+  });
+
+  // TC-5.6-04: a service page's relevant projects (category or listed service, published only, at most 3)
+  it("loads up to 3 published projects for a service; an unreachable backend leaves the section out", async () => {
+    const fetchImpl = vi.fn(async () => json({ respBody: [card("a"), card("b", "corporate-events", { placeholder: true }), card("c"), card("d"), card("e")] }));
+    const found = await loadServiceProjects("corporate-events", { baseUrl: base, fetchImpl, env: "production" });
+    expect(found.map((p) => p.slug)).toEqual(["a", "c", "d"]);
+    expect(fetchImpl).toHaveBeenCalledWith("http://api.test/api/v1/projects?service=corporate-events&page=0&size=12", expect.objectContaining({ next: { revalidate: 300 } }));
+    const down = vi.fn(async () => json({}, 503));
+    expect((await loadServiceProjects("corporate-events", { baseUrl: base, fetchImpl: down, env: "production" })).map((p) => p.slug)).toEqual(["a", "c", "d"]);
+    expect(await loadServiceProjects("luxury-weddings", { baseUrl: base, fetchImpl: down, env: "production" })).toEqual([]);
+  });
+
+  // TC-5.6-03: homepage Featured Work (spec 2.6): 1 featured + up to 4 supporting
+  it("picks the first featured project as the lead and up to four others, featured first", () => {
+    const list = [card("a"), card("b", "corporate-events", { featured: true }), card("c"), card("d", "corporate-events", { featured: true }), card("e"), card("f"), card("g")];
+    const picked = featuredWork(list)!;
+    expect(picked.lead.slug).toBe("b");
+    expect(picked.supporting.map((p) => p.slug)).toEqual(["d", "a", "c", "e"]);
+  });
+
+  it("has no Featured Work below the Our Work threshold, without a featured project or without covers", () => {
+    expect(featuredWork([card("a", "corporate-events", { featured: true }), card("b")])).toBeNull();
+    expect(featuredWork([card("a"), card("b"), card("c")])).toBeNull();
+    const noCover = card("a", "corporate-events", { featured: true, cover: undefined });
+    expect(featuredWork([noCover, card("b"), card("c")])).toBeNull();
+    expect(featuredWork([card("a", "corporate-events", { featured: true }), card("b"), card("c")])!.supporting).toHaveLength(2);
+  });
+
+  // Q-5.0-3: "the thresholds are settings, not code" (5.6)
+  it("takes the threshold from OUR_WORK_MIN_PROJECTS; a bad value stops with a clear message", () => {
+    expect(ourWorkMinProjects(undefined)).toBe(3);
+    expect(ourWorkMinProjects(" 5 ")).toBe(5);
+    vi.stubEnv("OUR_WORK_MIN_PROJECTS", "2");
+    expect(ourWorkLive([card("a"), card("b")])).toBe(true);
+    vi.unstubAllEnvs();
+    for (const bad of ["0", "-1", "two", "2.5"]) expect(() => ourWorkMinProjects(bad)).toThrow("OUR_WORK_MIN_PROJECTS must be a whole number of 1 or more");
   });
 });

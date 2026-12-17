@@ -1,13 +1,25 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { allReady, pageReady, type Readiness } from "@/content/navigation";
 import { services } from "@/content/services";
-import ServicePage, { dynamicParams, generateMetadata, generateStaticParams } from "./page";
+import type { ProjectCard } from "@/lib/work";
+import { card } from "@/test/work-data";
 
 vi.mock("next/navigation", () => ({
   notFound: vi.fn(() => {
     throw new Error("NEXT_NOT_FOUND");
   }),
 }));
+vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", "http://api.test");
+const siteReadiness = vi.fn<() => Promise<Readiness>>();
+const loadServiceProjects = vi.fn<(slug: string) => Promise<ProjectCard[]>>();
+vi.mock("@/lib/readiness", () => ({ siteReadiness: () => siteReadiness() }));
+vi.mock("@/lib/work", async (original) => ({ ...(await original<typeof import("@/lib/work")>()), loadServiceProjects: (slug: string) => loadServiceProjects(slug) }));
+const { default: ServicePage, dynamicParams, generateMetadata, generateStaticParams } = await import("./page");
+beforeEach(() => {
+  siteReadiness.mockResolvedValue(pageReady);
+  loadServiceProjects.mockResolvedValue([card("a"), card("b")]);
+});
 
 const renderService = async (slug: string) => render(await ServicePage({ params: Promise.resolve({ slug }) }));
 
@@ -69,5 +81,24 @@ describe("Service detail page (2.6)", () => {
     const meta = await generateMetadata({ params: Promise.resolve({ slug: "sports-events" }) });
     expect(meta.title).toBe("Sports Events");
     expect(String(meta.description)).toMatch(/^We organise dynamic sporting events/);
+  });
+
+  // TC-5.6-04
+  it("shows up to 3 relevant projects once Our Work is live; none before", async () => {
+    const { unmount } = await renderService("corporate-events");
+    expect(screen.queryByRole("heading", { name: "Relevant projects" })).toBeNull();
+    unmount();
+    siteReadiness.mockResolvedValue(allReady);
+    await renderService("corporate-events");
+    expect(loadServiceProjects).toHaveBeenCalledWith("corporate-events");
+    const list = screen.getByRole("list", { name: "Relevant projects" });
+    expect(within(list).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/our-work/a", "/our-work/b"]);
+  });
+
+  it("omits Relevant projects when the service has none", async () => {
+    siteReadiness.mockResolvedValue(allReady);
+    loadServiceProjects.mockResolvedValue([]);
+    await renderService("corporate-events");
+    expect(screen.queryByRole("heading", { name: "Relevant projects" })).toBeNull();
   });
 });

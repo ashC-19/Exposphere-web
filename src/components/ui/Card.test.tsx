@@ -44,4 +44,11 @@ describe("Card eyebrow (5.4)", () => {
     expect(heading.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(label.className).toContain("order-first");
   });
+
+  // 5.6: the Featured Work lead card is 16:9
+  it("frames the image 16:9 when asked", () => {
+    const { container } = render(<Card title="T" description="D" image={{ src: "/x.jpg", alt: "X" }} href="/x" linkLabel="View" aspect="16/9" />);
+    expect(container.querySelector(".aspect-video")).not.toBeNull();
+    expect(container.querySelector(".aspect-\\[4\\/3\\]")).toBeNull();
+  });
 });

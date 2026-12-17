@@ -1,10 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { existsSync } from "node:fs";
 import { services } from "../src/content/services";
 
 // 2.8 site-wide verification against the production build. Every public route, every check.
-const ROUTES = ["/", "/about", "/services", ...services.map((s) => `/services/${s.slug}`), "/contact"];
-const NOT_YET = /^\/(our-work|gallery|privacy|terms|faqs|admin)/;
+// With the E2E test content (3 projects, 28 gallery images) Our Work and Gallery are live and join the routes (5.6).
+const live = existsSync(".e2e-content.json");
+const ROUTES = ["/", "/about", "/services", ...services.map((s) => `/services/${s.slug}`), "/contact", ...(live ? ["/our-work", "/gallery"] : [])];
+const NOT_YET = live ? /^\/(privacy|terms|faqs|admin)/ : /^\/(our-work|gallery|privacy|terms|faqs|admin)/;
 
 const headerBottom = async (page: Page) => {
   const box = await page.getByRole("banner").boundingBox();
@@ -12,7 +15,7 @@ const headerBottom = async (page: Page) => {
 };
 
 test.describe("Site-wide (2.8)", () => {
-  // Each test walks all 13 routes.
+  // Each test walks all 13 routes (15 with Our Work and Gallery live).
   test.describe.configure({ timeout: 180_000 });
 
   test("TC-2.8-01/02/08/11/22: every route loads directly and on refresh, shared shell, one h1, no skipped levels, unique metadata", async ({ page }) => {
@@ -53,7 +56,8 @@ test.describe("Site-wide (2.8)", () => {
   });
 
   test("TC-2.8-04/05: branded 404 with noindex and links; admin and design-system are 404; no admin links", async ({ page, request }) => {
-    for (const url of ["/no-such-page", "/admin", "/design-system", "/services/not-a-service", "/privacy", "/terms"]) {
+    // TC-5.6-07: no FAQ page (no genuine FAQ content yet, Q-5.6-2)
+    for (const url of ["/no-such-page", "/admin", "/design-system", "/services/not-a-service", "/privacy", "/terms", "/faqs"]) {
       expect((await request.get(url)).status(), url).toBe(404);
     }
     await page.goto("/no-such-page");
@@ -84,7 +88,8 @@ test.describe("Site-wide (2.8)", () => {
 
   test("TC-2.8-07: main journey — home → services → Corporate Events → enquiry → validation → honest notice", async ({ page }) => {
     await page.goto("/");
-    await page.locator("main section").first().getByRole("link", { name: "Explore Our Services" }).click();
+    // The hero offers Explore Our Work once Our Work is live (5.6); the Services preview always leads to Services.
+    await page.getByRole("main").getByRole("link", { name: "View All Services" }).click();
     await expect(page).toHaveURL(/\/services$/);
     await page.getByRole("main").getByRole("link", { name: "Corporate Events" }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Corporate Events");
@@ -104,7 +109,8 @@ test.describe("Site-wide (2.8)", () => {
   test("TC-2.8-09: mobile menu reaches every top-level page and closes", async ({ page }) => {
     test.skip(page.viewportSize()!.width >= 1024, "Overlay menu is below 1024 px only");
     await page.goto("/");
-    for (const [label, path] of [["About Us", "/about"], ["All Services", "/services"], ["Contact", "/contact"]] as const) {
+    const pages = [["About Us", "/about"], ["All Services", "/services"], ...(live ? [["Our Work", "/our-work"], ["Gallery", "/gallery"]] : []), ["Contact", "/contact"]] as const;
+    for (const [label, path] of pages) {
       await page.getByRole("button", { name: "Open menu" }).click();
       const dialog = page.getByRole("dialog", { name: "Menu" });
       if (label === "All Services") await dialog.getByRole("button", { name: "Services" }).click();

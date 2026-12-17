@@ -22,7 +22,11 @@ export const enquiryHref = (p: Pick<ProjectDetail, "category" | "slug">) => `/co
 export function CaseStudy({ project, preview = false }: { project: ProjectDetail; preview?: boolean }) {
   const facts = snapshot(project);
   const contact = enquiryHref(project);
-  const related = services.filter((s) => project.services.includes(s.slug));
+  // The category's service first, then the other listed services (5.6: every case study links back to its services).
+  const related = [
+    ...services.filter((s) => s.slug === project.category),
+    ...services.filter((s) => s.slug !== project.category && project.services.includes(s.slug)),
+  ];
   const sections = [
     { key: "overview", heading: copy.overview, text: project.overview },
     { key: "challenge", heading: copy.challenge, text: project.challenge },

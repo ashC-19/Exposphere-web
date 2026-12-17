@@ -19,12 +19,18 @@ describe("ContactDetails (TC-2.7-01)", () => {
 });
 
 describe("ContactClosing (TC-2.7-02, X-6)", () => {
-  it("links to the services overview only once it exists, never to Our Work", () => {
+  it("links to the services overview while Our Work is not live", () => {
     const { unmount } = render(<ContactClosing ready={{ ...allReady, ourWork: false }} />);
     expect(screen.getByRole("link", { name: /Explore Our Services/ })).toHaveAttribute("href", "/services");
     expect(screen.queryByRole("link", { name: /Our Work/ })).toBeNull();
     unmount();
-    const { container } = render(<ContactClosing ready={{ ...allReady, services: false }} />);
+    const { container } = render(<ContactClosing ready={{ ...allReady, ourWork: false, services: false }} />);
     expect(container).toBeEmptyDOMElement();
+  });
+
+  // TC-5.6-02: "View Our Work" restored once Our Work is live (C-4)
+  it("offers View Our Work once Our Work is live", () => {
+    render(<ContactClosing ready={allReady} />);
+    expect(screen.getByRole("link", { name: /View Our Work/ })).toHaveAttribute("href", "/our-work");
   });
 });

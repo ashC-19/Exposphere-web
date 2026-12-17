@@ -139,5 +139,18 @@ describe("Case-study page (5.4)", () => {
     expect(screen.queryByRole("list", { name: "Related projects" })).toBeNull();
     expect(screen.queryByRole("navigation", { name: "More projects" })).toBeNull();
     expect(within(screen.getByRole("region", { name: "Project snapshot" })).getAllByRole("term")).toHaveLength(1);
+    // TC-5.6-04: the category's service is always linked
+    expect(within(screen.getByRole("list", { name: "Services involved" })).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
+      "/services/corporate-events",
+    ]);
+  });
+
+  it("lists the category's service first among the services involved, once", async () => {
+    loadProject.mockResolvedValue(detail({ services: ["brand-activations", "corporate-events"] }));
+    await show();
+    expect(within(screen.getByRole("list", { name: "Services involved" })).getAllByRole("link").map((a) => a.textContent)).toEqual([
+      "Corporate Events",
+      "Brand Activations",
+    ]);
   });
 });

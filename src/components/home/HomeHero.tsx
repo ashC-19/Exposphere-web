@@ -31,11 +31,17 @@ export function HomeHero({ ready = pageReady, underHeader = HOME_HEADER_TRANSPAR
             <Button href="/contact" arrow>
               Discuss Your Event
             </Button>
-            {/* Interim secondary CTA until Our Work exists (Q-2.2-1, C-4). */}
-            {ready.services && (
-              <Button href="/services" variant="secondary" tone="dark">
-                Explore Our Services
+            {/* Explore Our Work once Our Work is live (5.6); Explore Our Services before (Q-2.2-1, C-4). */}
+            {ready.ourWork ? (
+              <Button href="/our-work" variant="secondary" tone="dark">
+                Explore Our Work
               </Button>
+            ) : (
+              ready.services && (
+                <Button href="/services" variant="secondary" tone="dark">
+                  Explore Our Services
+                </Button>
+              )
             )}
           </div>
         </div>

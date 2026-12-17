@@ -1,5 +1,5 @@
 import { apiGet } from "./api";
-import { getApiBaseUrl } from "./config";
+import { countSetting, getApiBaseUrl } from "./config";
 import { publishable } from "./placeholders";
 import { categoryFilters, ContentUnavailableError, rememberLastGood, recallLastGood, REVALIDATE_SECONDS, type PublicImage, type ProjectLink } from "./work";
 
@@ -8,7 +8,7 @@ import { categoryFilters, ContentUnavailableError, rememberLastGood, recallLastG
  * placeholder rules as Our Work (5.4).
  */
 
-/** Q-5.0-3: the Gallery goes live (page and links) with this many published images; until then it is 404. */
+/** Q-5.0-3: default threshold (setting GALLERY_MIN_IMAGES): the Gallery goes live (page and links) with this many published images; until then it is 404. */
 export const GALLERY_MIN_IMAGES = 12;
 /** "Load more" step and first page size. */
 export const GALLERY_STEP = 24;
@@ -59,7 +59,11 @@ export async function loadGallery(options: LoadOptions = {}): Promise<GalleryIma
   return publishable(all, options.env).map((i) => (i.project && shown && !shown.has(i.project.slug) ? { ...i, project: undefined } : i));
 }
 
-export const galleryLive = (images: readonly GalleryImage[]) => images.length >= GALLERY_MIN_IMAGES;
+/** GALLERY_MIN_IMAGES (server setting), default 12. */
+export const galleryMinImages = (raw: string | undefined = process.env.GALLERY_MIN_IMAGES) =>
+  countSetting("GALLERY_MIN_IMAGES", raw, GALLERY_MIN_IMAGES);
+
+export const galleryLive = (images: readonly GalleryImage[]) => images.length >= galleryMinImages();
 
 /** Same rule as Our Work (Q-5.4-1), counted on images that have a category. */
 export const galleryFilters = (images: readonly GalleryImage[]) => categoryFilters(images.map((i) => i.category));

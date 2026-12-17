@@ -38,7 +38,8 @@ test.describe("Homepage (2.2)", () => {
     }
     const hero = page.locator("main section").first();
     await expect(hero.getByRole("link", { name: /Discuss Your Event/ })).toBeInViewport();
-    await expect(hero.getByRole("link", { name: /Explore Our Services/ })).toBeInViewport();
+    // Explore Our Work once Our Work is live (5.6, with the E2E test content); Explore Our Services before.
+    await expect(hero.getByRole("link", { name: /Explore Our (Work|Services)/ })).toBeInViewport();
   });
 
   test("TC-2.2-07: reduced motion — hero entrance and scroll indicator are static", async ({ page }) => {
@@ -73,7 +74,8 @@ test.describe("Homepage (2.2)", () => {
     await page.goto("/");
     const lazy = await page.locator("main section").nth(1).locator("img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("loading")));
     expect(lazy).toEqual(["lazy"]);
-    await expect(page.locator("main ul img")).toHaveCount(8);
+    // Service cards (8) plus Featured Work cards when Our Work is live (5.6): all lazy.
+    await expect(page.locator("main section:not([aria-labelledby='featured-work']) ul img")).toHaveCount(8);
     for (const l of await page.locator("main ul img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("loading")))) expect(l).toBe("lazy");
   });
 
@@ -103,7 +105,16 @@ test.describe("Homepage (2.2)", () => {
 
   test("TC-2.3-13: no figures or statistics anywhere on the homepage", async ({ page }) => {
     await page.goto("/");
-    expect(await page.getByRole("main").innerText()).not.toMatch(/\d/);
+    // Fixed homepage copy only: Featured Work shows admin-managed project titles (5.6), which may contain a year.
+    const text = await page.getByRole("main").evaluate((main) => {
+      const copy = main.cloneNode(true) as HTMLElement;
+      copy.querySelector("[aria-labelledby='featured-work']")?.remove();
+      document.body.appendChild(copy);
+      const t = copy.innerText;
+      copy.remove();
+      return t;
+    });
+    expect(text).not.toMatch(/\d/);
   });
 
   test("TC-2.3-17: every homepage link inside main reaches a 200 page", async ({ page, request }) => {

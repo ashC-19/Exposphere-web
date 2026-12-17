@@ -174,6 +174,39 @@ describe("EnquiryForm service context", () => {
     expect(screen.getByLabelText(/^Service/)).toHaveValue("");
     expect(screen.queryByText(/You're enquiring about:/)).toBeNull();
   });
+
+  // TC-5.6-05: the case study the visitor came from
+  describe("project context (5.6)", () => {
+    const projects = [{ slug: "sample-summit", title: "Sample Summit" }];
+
+    it("shows About: <project> for a published project and sends its slug", async () => {
+      const submit = vi.fn<Submitter>(async () => ({ ok: true as const }));
+      const user = setup({ submit, initialService: "corporate-events", initialProject: "sample-summit", projects });
+      expect(screen.getByText(/^About:/)).toHaveTextContent("About: Sample Summit");
+      await fillRequired(user);
+      await user.click(send());
+      expect(submit.mock.calls[0][0]).toMatchObject({ contextProject: "sample-summit", service: "corporate-events" });
+    });
+
+    it("removing it clears it from what is sent", async () => {
+      const submit = vi.fn<Submitter>(async () => ({ ok: true as const }));
+      const user = setup({ submit, initialProject: "sample-summit", projects });
+      await user.click(screen.getByRole("button", { name: "Remove project: Sample Summit" }));
+      expect(screen.queryByText(/^About:/)).toBeNull();
+      await fillRequired(user);
+      await user.click(send());
+      expect(submit.mock.calls[0][0]).not.toHaveProperty("contextProject");
+    });
+
+    it("ignores a project the site does not show (not an error)", async () => {
+      const submit = vi.fn<Submitter>(async () => ({ ok: true as const }));
+      const user = setup({ submit, initialProject: "draft-project", projects });
+      expect(screen.queryByText(/^About:/)).toBeNull();
+      await fillRequired(user);
+      await user.click(send());
+      expect(submit.mock.calls[0][0]).not.toHaveProperty("contextProject");
+    });
+  });
 });
 
 describe("EnquiryForm submit states", () => {

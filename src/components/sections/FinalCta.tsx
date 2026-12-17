@@ -1,7 +1,7 @@
 import { Button, Container, Heading, Section, Text } from "@/components/ui";
 import { pageReady, type Readiness } from "@/content/navigation";
 
-/** Closing call to action on Midnight Navy. "Explore Our Work" returns in Phase 5 (C-4); until then Services (Q-2.3-6). */
+/** Closing call to action on Midnight Navy. "Explore Our Work" once Our Work is live (5.6, C-4); Services before (Q-2.3-6). */
 export function FinalCta({
   heading,
   text,
@@ -11,7 +11,7 @@ export function FinalCta({
   heading: string;
   text: string;
   ready?: Readiness;
-  /** Replaces Explore Our Services (Gallery: Explore Our Work, 5.5). */
+  /** Replaces the readiness-based secondary button (Gallery: Explore Our Work, 5.5; Our Work: Explore Our Services). */
   secondary?: { href: string; label: string };
 }) {
   return (
@@ -30,6 +30,10 @@ export function FinalCta({
           {secondary ? (
             <Button href={secondary.href} variant="secondary" tone="dark">
               {secondary.label}
+            </Button>
+          ) : ready.ourWork ? (
+            <Button href="/our-work" variant="secondary" tone="dark">
+              Explore Our Work
             </Button>
           ) : (
             ready.services && (

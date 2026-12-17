@@ -20,10 +20,27 @@ type CardProps = {
   className?: string;
   /** Load the image directly, without the image optimiser (signed preview images, 5.4). */
   unoptimized?: boolean;
+  /** Image frame: 4:3 (default) or 16:9 (the homepage Featured Work lead, 5.6). */
+  aspect?: "4/3" | "16/9";
+  /** Image `sizes` when the card is wider than a grid column. */
+  sizes?: string;
 };
 
 /** Image-led card (12px radius, light border). One Tab stop when linked. */
-export function Card({ title, eyebrow, description, image, href, linkLabel, headingLevel = 3, compactImageOnMobile = false, className, unoptimized }: CardProps) {
+export function Card({
+  title,
+  eyebrow,
+  description,
+  image,
+  href,
+  linkLabel,
+  headingLevel = 3,
+  compactImageOnMobile = false,
+  className,
+  unoptimized,
+  aspect = "4/3",
+  sizes = "(min-width: 1280px) 300px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
+}: CardProps) {
   const Heading = `h${headingLevel}` as const;
   return (
     <article
@@ -35,7 +52,12 @@ export function Card({ title, eyebrow, description, image, href, linkLabel, head
         className,
       )}
     >
-      <div className={cx("relative overflow-hidden bg-ivory", compactImageOnMobile ? "aspect-[16/10] sm:aspect-[4/3]" : "aspect-[4/3]")}>
+      <div
+        className={cx(
+          "relative overflow-hidden bg-ivory",
+          aspect === "16/9" ? "aspect-video" : compactImageOnMobile ? "aspect-[16/10] sm:aspect-[4/3]" : "aspect-[4/3]",
+        )}
+      >
         {image.placeholder && <PlaceholderBadge label="Sample image" />}
         <Image
           src={image.src}
@@ -43,7 +65,7 @@ export function Card({ title, eyebrow, description, image, href, linkLabel, head
           width={1600}
           height={1200}
           unoptimized={unoptimized}
-          sizes="(min-width: 1280px) 300px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          sizes={sizes}
           className="h-full w-full object-cover"
         />
       </div>

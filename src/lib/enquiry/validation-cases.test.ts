@@ -24,6 +24,16 @@ describe("shared enquiry validation cases", () => {
     expect(toDraft({ ...emptyValues, ...c.input } as EnquiryValues)).not.toHaveProperty("service");
   });
 
+  // TC-5.6-06: the project context is sent exactly when the backend keeps it (a well-formed slug)
+  it.each(
+    cases.cases
+      .filter((c): c is typeof c & { expectContextProject: string | null } => "expectContextProject" in c)
+      .map((c) => [c.name, c] as const),
+  )("sends the project context as the backend keeps it: %s", (_name, c) => {
+    const draft = toDraft({ ...emptyValues, ...c.input } as EnquiryValues);
+    expect(draft.contextProject ?? null).toBe(c.expectContextProject);
+  });
+
   it("uses the same messages as the form", () => {
     expect(cases.messages).toEqual(errorMessages);
   });

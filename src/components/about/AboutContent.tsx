@@ -1,13 +1,14 @@
 import Image from "next/image";
 import { Differentiators } from "@/components/sections/Differentiators";
 import { FinalCta } from "@/components/sections/FinalCta";
+import type { Readiness } from "@/content/navigation";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { Container, Heading, PlaceholderBadge, Section, Text } from "@/components/ui";
 import type { AboutData } from "@/content/about";
 import { approachSteps } from "@/content/differentiators";
 
 // Order follows Sections 3 & 4 §3.2. Optional sections (story, mission, values, team) render only with content.
-export function AboutContent({ content }: { content: AboutData }) {
+export function AboutContent({ content, ready }: { content: AboutData; ready?: Readiness }) {
   const { hero, introduction: intro } = content;
   return (
     <>
@@ -129,7 +130,7 @@ export function AboutContent({ content }: { content: AboutData }) {
         </Section>
       )}
 
-      <FinalCta heading={content.closing.heading} text={content.closing.text} />
+      <FinalCta heading={content.closing.heading} text={content.closing.text} ready={ready} />
     </>
   );
 }

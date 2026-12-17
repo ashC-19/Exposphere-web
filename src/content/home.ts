@@ -37,6 +37,12 @@ export const home = {
     placeholder: true,
   } satisfies ContentImage,
   approachCta: "Discover Our Approach",
+  // Draft (Claude, 5.6); spec 2.6 gives only the CTA "View All Projects".
+  featuredWork: {
+    heading: "Featured Work",
+    intro: "A closer look at some of the events we have planned and delivered.",
+    ctaLabel: "View All Projects",
+  },
   // Draft (Claude); spec gives no final-CTA copy.
   finalCta: {
     heading: "Let's Bring Your Vision to Life.",

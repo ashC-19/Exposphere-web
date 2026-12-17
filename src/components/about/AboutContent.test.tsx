@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { about } from "@/content/about";
+import { allReady } from "@/content/navigation";
 import { AboutContent } from "./AboutContent";
 
 describe("About page sections (2.4)", () => {
@@ -47,5 +48,11 @@ describe("About page sections (2.4)", () => {
     render(<AboutContent content={about} />);
     expect(screen.getAllByRole("link", { name: /Discuss Your Event/ }).at(-1)).toHaveAttribute("href", "/contact");
     expect(screen.queryByRole("link", { name: /Our Work/ })).toBeNull();
+  });
+
+  // TC-5.6-02
+  it("closes with Explore Our Work once Our Work is live", () => {
+    render(<AboutContent content={about} ready={allReady} />);
+    expect(screen.getByRole("link", { name: /Explore Our Work/ })).toHaveAttribute("href", "/our-work");
   });
 });
