@@ -15,6 +15,8 @@ export type LightboxImage = {
   caption?: string;
   credit?: string;
   project?: { href: string; title: string };
+  /** Fictional sample photo (development seed): shown with a "Sample image" badge where samples are shown. */
+  placeholder?: boolean;
 };
 
 const SWIPE_PX = 50;

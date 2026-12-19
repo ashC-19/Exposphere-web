@@ -40,6 +40,8 @@ Copy-Item .env.example .env.local
 | `NEXT_PUBLIC_ENQUIRIES_ENABLED` | `false` | No | `true` sends the contact form to the backend (`POST /api/v1/enquiries`, which needs `ENQUIRIES_ENABLED=true` there), shows the consent box, keeps a draft for the tab, opens `/contact/thank-you` and publishes `/privacy` and `/terms`. A production build stops while the Privacy Policy is still a draft. |
 | `OUR_WORK_MIN_PROJECTS` | `3` | No | Published projects needed before Our Work goes live (page, navigation, CTAs, homepage Featured Work). Default 3 (Q-5.0-3). Server-side only. |
 | `GALLERY_MIN_IMAGES` | `12` | No | Published images needed before the Gallery goes live. Default 12. Server-side only. |
+| `SITE_PASSWORD` / `SITE_USERNAME` | (unset) / `demo` | No | **Hosted demo only.** With a password set, every page asks for this username and password (browser login box) and every response is marked noindex. Server-side only; never set for the real launch. |
+| `NEXT_PUBLIC_SHOW_SAMPLE_CONTENT` | `false` | No | **Hosted demo only.** `true` keeps the fictional sample content, with its "Sample content" / "Sample image" badges, in a production build. Never set for the real launch. |
 
 They are read only in [`src/lib/config.ts`](src/lib/config.ts) (thresholds via `src/lib/work.ts` / `gallery.ts`); a missing or invalid value gives a clear error.
 API calls go through [`src/lib/api.ts`](src/lib/api.ts) (`apiGet`, `apiPost`): it never throws for network or server problems and returns friendly messages, never backend details. The foundation page shows the live backend status (temporary, until the Phase 2 homepage).

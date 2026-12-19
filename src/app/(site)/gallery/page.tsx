@@ -28,6 +28,7 @@ const toLightbox = (item: GalleryImage): LightboxImage => ({
   caption: item.image.caption ?? undefined,
   credit: item.credit ?? undefined,
   project: item.project ? { href: projectHref(item.project.slug), title: item.project.title } : undefined,
+  placeholder: item.placeholder,
 });
 
 /** Gallery (5.5): published images in the manual order; filters and "Load more" are links (they work without JavaScript). */

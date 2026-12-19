@@ -1,8 +1,9 @@
+import { showsSampleContent } from "@/lib/placeholders";
 import { cx } from "./cx";
 
-/** Marks dummy content in development and test builds. Never rendered in production (X-3). */
+/** Marks dummy content wherever it is shown: development and test builds, and the hosted demo (X-3, D-DEMO-6). */
 export function PlaceholderBadge({ label = "Sample content", position = "top" }: { label?: string; position?: "top" | "bottom" }) {
-  if (process.env.NODE_ENV === "production") return null;
+  if (!showsSampleContent()) return null;
   return (
     <span
       className={cx(

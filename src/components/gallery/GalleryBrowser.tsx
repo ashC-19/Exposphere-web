@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef, useState, type MouseEvent } from "react";
-import { Heading } from "@/components/ui";
+import { Heading, PlaceholderBadge } from "@/components/ui";
 import { Lightbox, type LightboxImage } from "./Lightbox";
 import { useLightbox } from "./useLightbox";
 
@@ -82,7 +82,7 @@ export function GalleryBrowser({
         type="button"
         aria-haspopup="dialog"
         onClick={() => open(i)}
-        className="group block w-full cursor-zoom-in overflow-hidden rounded-card bg-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-midnight"
+        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-card bg-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-midnight"
       >
         <Image
           src={image.src}
@@ -92,6 +92,7 @@ export function GalleryBrowser({
           sizes={THUMB_SIZES}
           className="h-auto w-full transition-transform duration-300 ease-brand group-hover:scale-[1.02]"
         />
+        {image.placeholder && <PlaceholderBadge label="Sample image" />}
       </button>
     </li>
   );
