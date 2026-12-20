@@ -37,7 +37,8 @@ Copy-Item .env.example .env.local
 | Variable | Example | Required | Purpose |
 |---|---|---|---|
 | `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8080` | Yes | Backend base URL (no trailing slash, no `/api/v1`). Built into the browser bundle: never put secrets in `NEXT_PUBLIC_` variables. |
-| `NEXT_PUBLIC_ENQUIRIES_ENABLED` | `false` | No | `true` sends the contact form to the backend (`POST /api/v1/enquiries`, which needs `ENQUIRIES_ENABLED=true` there), shows the consent box, keeps a draft for the tab, opens `/contact/thank-you` and publishes `/privacy` and `/terms`. A production build stops while the Privacy Policy is still a draft. |
+| `NEXT_PUBLIC_ENQUIRIES_ENABLED` | `false` | No | `true` sends the contact form to the backend (`POST /api/v1/enquiries`, which needs `ENQUIRIES_ENABLED=true` there), shows the consent box, keeps a draft for the tab, opens `/contact/thank-you` and publishes `/privacy` and `/terms`. A production build stops while the Privacy Policy is still a draft (except a password-protected demo, next row). |
+| `DEMO_ALLOW_DRAFT_POLICY` | (unset) | No | **Hosted demo only.** `true` lets a production build collect test enquiries while the Privacy Policy is still a draft, but only when `SITE_PASSWORD` is also set (the whole site is private). The Privacy Policy page keeps its "Draft – needs legal review" notice. Server-side only; never set for the real launch. |
 | `OUR_WORK_MIN_PROJECTS` | `3` | No | Published projects needed before Our Work goes live (page, navigation, CTAs, homepage Featured Work). Default 3 (Q-5.0-3). Server-side only. |
 | `GALLERY_MIN_IMAGES` | `12` | No | Published images needed before the Gallery goes live. Default 12. Server-side only. |
 | `SITE_PASSWORD` / `SITE_USERNAME` | (unset) / `demo` | No | **Hosted demo only.** With a password set, every page asks for this username and password (browser login box) and every response is marked noindex. Server-side only; never set for the real launch. |
